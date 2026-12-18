@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF with Note Area</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: white;
+            text-align: center;
+            margin: 20px;
+            background-color: #02133e;
+        }
+        h1 {
+            font-family: 'Roboto', sans-serif;
+            color: white;
+            font-size: 34px;
+            border-radius: 10px;
+        }
+        #output {
+            font-family: 'Roboto', sans-serif;
+            margin-top: 20px;
+        }
+        button {
+            margin-top: 10px;
+            background-color: #182a69;
+            font-family: 'Roboto', sans-serif;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #21273c;
+        }
+        button:active {
+            background-color: #02133e;
+        }
+        .file-label {
+            display: inline-block;
+            font-family: 'Roboto', sans-serif;
+            background-color: #182a69;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 10px;
+            transition: background-color 0.3s;
+        }
+        .file-label:hover {
+            background-color: #21273c;
+        }
+        .file-label:active {
+            background-color: #02133e;
+        }
+        #file-input {
+            display: none;
+        }
+        .option-group {
+            font-family: 'Roboto', sans-serif;
+            margin: 15px 0;
+        }
+        select {
+            font-family: 'Roboto', sans-serif;
+            background-color: #182a69;
+            color: white;
+            border: 1px solid white;
+            border-radius: 10px;
+            padding: 8px;
+            font-size: 16px;
+            margin: 0 10px;
+        }
+        .color-option {
+            display: inline-block;
+            margin: 0 10px;
+        }
+        .color-box {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid white;
+            border-radius: 5px;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+        .custom-color-container {
+            display: none;
+            margin-top: 10px;
+        }
+        .customize-section {
+            display: none;
+            background-color: #0d1a4d;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px auto;
+            max-width: 500px;
+        }
+        .customize-section h3 {
+            margin-top: 0;
+            color: white;
+        }
+        .customize-option {
+            margin: 10px 0;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .customize-option label {
+            flex: 1;
+        }
+        .customize-option input {
+            background-color: #182a69;
+            color: white;
+            border: 1px solid white;
+            border-radius: 10px;
+            padding: 5px;
+            width: 80px;
+        }
+        .customize-option input[type="range"] {
+            width: 150px;
+        }
+        .range-value {
+            display: inline-block;
+            width: 50px;
+            text-align: center;
+        }
+        #custom-color-picker {
+            width: 50px;
+            height: 30px;
+            border: 1px solid white;
+            border-radius: 5px;
+            background-color: white;
+            cursor: pointer;
+        }
+        #how-to {
+           background-color:#02133e;
+
+        }
+        #explanations {
+            text-align: left;
+        }
+        #explanations h3{
+            text-align: center;
+        }
+        .help-icon {
+            display: inline-block;
+            background-color: #182a69;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            line-height: 20px;
+            text-align: center;
+            font-size: 14px;
+            margin-left: 8px;
+            margin-top:5px;
+            cursor: pointer;
+            border: 1px solid white;
+            position: relative;
+            transition: background-color 0.3s;
+        }
+
+        .help-icon:hover {
+            background-color: #21273c;
+        }
+
+        /* Tooltip container */
+        .tooltip {
+            position: absolute;
+            background-color: #182a69;
+            color: white;
+            border: 1px solid white;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 14px;
+            line-height: 1.4;
+            text-align: left;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 0 8px rgba(0,0,0,0.3);
+            max-width: 250px;
+            word-wrap: break-word;
+        }
+
+        @media (max-width: 600px) {
+            .tooltip {
+                max-width: 180px;
+                font-size: 13px;
+            }
+        }
+
+
+
+        .toast {
+            visibility: hidden;
+            min-width: 260px;
+            background-color: #b32626;
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            padding: 12px;
+            position: fixed;
+            z-index: 2000;
+            left: 50%;
+            bottom: 40px;
+            transform: translateX(-50%);
+            font-size: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            opacity: 0;
+        }
+        .toast.show {
+            visibility: visible;
+            opacity: 1;
+        }
+
+
+    </style>
+</head>
+<body>
+    <h1>PDF with Note Area</h1>
+    <label for="file-input" class="file-label">Choose file</label>
+    <input type="file" id="file-input" accept="application/pdf">
+    
+    <div class="option-group">
+        <label>Original page position:</label>
+        
+        <select id="side-select">
+            <option value="left">Left</option>
+            <option value="right">Right</option>
+        </select>
+        <span class="help-icon" data-tooltip="Decides whether your original PDF appears on the left or right side of the new page. Choose 'left' if you prefer taking notes on the right.">?</span>
+    </div>
+    
+    <div class="option-group">
+        <label>Note Area color:</label>
+        
+        <div class="color-option">
+            <input type="radio" id="color-white" name="blank-color" value="white" checked>
+            <label for="color-white"><span class="color-box" style="background-color: white;"></span>White</label>
+        </div>
+        <div class="color-option">
+            <input type="radio" id="color-gray" name="blank-color" value="gray">
+            <label for="color-gray"><span class="color-box" style="background-color: #cccccc;"></span>Gray</label>
+        </div>
+        <div class="color-option">
+            <input type="radio" id="color-blue" name="blank-color" value="blue">
+            <label for="color-blue"><span class="color-box" style="background-color: rgb(229.5, 242.25, 255);"></span>Light Blue</label>
+        </div>
+        <div class="color-option">
+            <input type="radio" id="color-custom" name="blank-color" value="custom">
+            <label for="color-custom"><span id="custom-color-box" class="color-box" style="background-color: #ffffff;"></span>Custom</label>
+        </div>
+        
+        <div class="custom-color-container" id="custom-color-container">
+            <label for="custom-color-picker">Choose custom color:</label>
+            <input type="color" id="custom-color-picker" value="#ffffff">
+        </div>
+        <span class="help-icon" data-tooltip="Sets the background color of the note area. 'Custom' lets you pick your own color.">?</span>
+    </div>
+    
+    <div class="option-group">
+        <label>Note area style:</label>
+        
+        <select id="line-style">
+            <option value="none">No Lines</option>
+            <option value="horizontal">Horizontal Lines</option>
+            <option value="squares">Squares (5mm x 5mm)</option>
+        </select>
+        <span class="help-icon" data-tooltip="Choose if your note area has lines, squares, or stays blank.">?</span>
+    </div>
+    
+    <button id="customize-btn">Customize</button>
+    
+    <div class="customize-section" id="customize-section">
+        <h3>Custom Settings</h3>
+        
+        <div class="customize-option">
+            <label for="note-width">Note Area Width (%):</label>
+            <input type="range" id="note-width" min="10" max="200" value="100">
+            <span class="range-value" id="note-width-value">100%</span>
+        </div>
+        
+        <div class="customize-option">
+            <label for="line-distance">Line Distance (mm):</label>
+            <input type="number" id="line-distance" min="5" max="20" value="8">
+        </div>
+        
+        <div class="customize-option">
+            <label for="square-size">Square Size (mm):</label>
+            <input type="number" id="square-size" min="3" max="10" value="5">
+        </div>
+    </div>
+    
+    <br>
+    <button id="process-btn">Add Note Area</button>
+    <div id="output"></div>
+    <button id="how-to"><u>How to use?</u></button>
+    <div class="customize-section" id = "explanations">
+        <h3>How to use?</h3>
+        <ol>
+            <li>Choose a file with the button "Choose file"</li>
+            <li>Decide where the original content of your file should be positioned within the resulting pdf file. 
+                It mostly depends wether you are left-handed or right-handed writer. </li>
+            <li>Choose a color for the the background of your added Note Area. The color of the lines are automatically choosen in respect to the color of your background.</li>
+            <li>Choose the style of your Note Area: You can either decide wether you want no lines, just horizontal lines or squares. Additional settings regarding the lines can be found in the customize section by clicking the "customize" button.</li>
+            <li>When you want to adapt your Note Area in more details, by clicking on the "customize" button you open the custom settings.
+                Within those you can change the folloing points:<ul>
+                    <li>The width of the added Note Area in % of the original width of the inputed file.</li>
+                    <li>The distance in between the horizontal lines (if the lines are enabled) in mm.</li>
+                    <li>The size of the squares (if squares are enabled) in mm.</li>
+                </ul>
+            </li>
+        </ol>
+        <p>Be aware that changing the ratio of length to width may influence your ability to print your pdf.</p>
+
+<p>Thank you Andela </p>
+    </div>
+    <script>
+        // Get references to elements
+        const colorRadios = document.getElementsByName('blank-color');
+        const customColorContainer = document.getElementById('custom-color-container');
+        const customColorPicker = document.getElementById('custom-color-picker');
+        const customColorBox = document.getElementById('custom-color-box');
+        const noteWidthSlider = document.getElementById('note-width');
+        const noteWidthValue = document.getElementById('note-width-value');
+        
+        // Update note width value display
+        noteWidthSlider.addEventListener('input', function() {
+            noteWidthValue.textContent = this.value + '%';
+        });
+        
+        // Show/hide custom color picker based on selection
+        for (const radio of colorRadios) {
+            radio.addEventListener('change', function() {
+                if (this.value === 'custom') {
+                    customColorContainer.style.display = 'block';
+                } else {
+                    customColorContainer.style.display = 'none';
+                }
+            });
+        }
+        
+        // Update custom color box when color picker changes
+        customColorPicker.addEventListener('input', function() {
+            customColorBox.style.backgroundColor = this.value;
+        });
+        
+        // Set initial color for custom color box
+        customColorBox.style.backgroundColor = customColorPicker.value;
+
+        // Toggle customize section
+        document.getElementById('customize-btn').addEventListener('click', function() {
+            const customizeSection = document.getElementById('customize-section');
+            if (customizeSection.style.display === 'block') {
+                customizeSection.style.display = 'none';
+                this.textContent = 'Customize';
+            } else {
+                customizeSection.style.display = 'block';
+                this.textContent = 'Hide Customization';
+            }
+        });
+
+        document.getElementById('how-to').addEventListener('click', function() {
+            const customizeSection = document.getElementById('explanations');
+            if (customizeSection.style.display === 'block') {
+                customizeSection.style.display = 'none';
+                this.textContent = 'How to use?';
+                this.style.textDecoration = 'underline';
+            } else {
+                customizeSection.style.display = 'block';
+                this.textContent = 'Hide Explanations';
+                this.style.textDecoration = 'underline';
+            }
+        });
+
+        // Process PDF
+        document.getElementById('process-btn').addEventListener('click', async function() {
+            const fileInput = document.getElementById('file-input');
+            const sideSelect = document.getElementById('side-select');
+            const lineStyleSelect = document.getElementById('line-style');
+            const lineDistanceInput = document.getElementById('line-distance');
+            const squareSizeInput = document.getElementById('square-size');
+            const noteWidthPercent = parseFloat(noteWidthSlider.value) / 100;
+            const file = fileInput.files[0];
+
+            function showToast(message) {
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+
+            if (!file) {
+                showToast('⚠️ Please upload a PDF file before continuing.');
+                return;
+            }
+
+
+            // Get selected color
+            let selectedColor;
+            for (const radio of colorRadios) {
+                if (radio.checked) {
+                    selectedColor = radio.value;
+                    break;
+                }
+            }
+
+            // If custom color is selected, use the color picker value
+            if (selectedColor === 'custom') {
+                selectedColor = customColorPicker.value;
+            }
+
+            const arrayBuffer = await file.arrayBuffer();
+            const pdfDoc = await PDFLib.PDFDocument.load(arrayBuffer);
+            const totalPages = pdfDoc.getPageCount();
+            const outputDiv = document.getElementById('output');
+            outputDiv.innerHTML = '';
+
+            // Create new PDF document
+            const newPdfDoc = await PDFLib.PDFDocument.create();
+            
+            // Color mapping
+            const colorMap = {
+                white: [1, 1, 1],       // RGB white
+                gray: [0.8, 0.8, 0.8],  // RGB light gray
+                blue: [0.9, 0.95, 1]    // RGB light blue
+            };
+            
+            let selectedRgb;
+            if (selectedColor === 'white' || selectedColor === 'gray' || selectedColor === 'blue') {
+                selectedRgb = colorMap[selectedColor];
+            } else {
+                // Parse custom hex color
+                const hex = selectedColor.replace('#', '');
+                const r = parseInt(hex.substring(0, 2), 16) / 255;
+                const g = parseInt(hex.substring(2, 4), 16) / 255;
+                const b = parseInt(hex.substring(4, 6), 16) / 255;
+                selectedRgb = [r, g, b];
+            }
+
+            for (let i = 0; i < totalPages; i++) {
+                const originalPage = pdfDoc.getPages()[i];
+                const { width, height } = originalPage.getSize();
+                
+                // Calculate note area width based on percentage
+                const noteAreaWidth = width * noteWidthPercent;
+                
+                // Create new page with adjusted width
+                const newPage = newPdfDoc.addPage([width + noteAreaWidth, height]);
+                
+                // Embed the original page
+                const embeddedPage = await newPdfDoc.embedPage(originalPage);
+                
+                if (sideSelect.value === 'left') {
+                    // Draw original page on left
+                    newPage.drawPage(embeddedPage, {
+                        x: 0,
+                        y: 0,
+                        width: width,
+                        height: height,
+                    });
+                    
+                    // Draw blank area on right
+                    newPage.drawRectangle({
+                        x: width,
+                        y: 0,
+                        width: noteAreaWidth,
+                        height: height,
+                        color: PDFLib.rgb(selectedRgb[0], selectedRgb[1], selectedRgb[2]),
+                    });
+                    
+                    // Add lines if selected
+                    if (lineStyleSelect.value === 'horizontal') {
+                        drawHorizontalLines(newPage, noteAreaWidth, height, lineDistanceInput.value, width);
+                    } else if (lineStyleSelect.value === 'squares') {
+                        drawSquares(newPage, noteAreaWidth, height, squareSizeInput.value, width);
+                    }
+                } else {
+                    // Draw blank area on left
+                    newPage.drawRectangle({
+                        x: 0,
+                        y: 0,
+                        width: noteAreaWidth,
+                        height: height,
+                        color: PDFLib.rgb(selectedRgb[0], selectedRgb[1], selectedRgb[2]),
+                    });
+                    
+                    // Add lines if selected
+                    if (lineStyleSelect.value === 'horizontal') {
+                        drawHorizontalLines(newPage, noteAreaWidth, height, lineDistanceInput.value, 0);
+                    } else if (lineStyleSelect.value === 'squares') {
+                        drawSquares(newPage, noteAreaWidth, height, squareSizeInput.value, 0);
+                    }
+                    
+                    // Draw original page on right
+                    newPage.drawPage(embeddedPage, {
+                        x: noteAreaWidth,
+                        y: 0,
+                        width: width,
+                        height: height,
+                    });
+                }
+            }
+
+            // Save and create download link
+            const pdfBytes = await newPdfDoc.save();
+            const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `pdf-with-blank-pages.pdf`;
+            link.innerText = `Download PDF with Note Area`;
+            link.style.color = 'white';
+            link.style.fontSize = '18px';
+            link.style.textDecoration = 'none';
+            link.style.padding = '10px';
+            link.style.display = 'inline-block';
+            link.style.border = '2px solid white';
+            link.style.borderRadius = '5px';
+            link.style.marginTop = '10px';
+            
+            outputDiv.appendChild(link);
+        });
+
+        // Function to draw horizontal lines
+        function drawHorizontalLines(page, width, height, lineDistanceMm, offsetX) {
+            // Convert mm to points (1 mm = 2.83465 points)
+            const lineDistance = parseFloat(lineDistanceMm) * 2.83465;
+            
+            // Draw horizontal lines
+            let y = height;
+            while (y > 0) {
+                page.drawLine({
+                    start: { x: offsetX, y: y },
+                    end: { x: offsetX + width, y: y },
+                    thickness: 0.5,
+                    color: PDFLib.rgb(0.7, 0.7, 0.7),
+                });
+                y -= lineDistance;
+            }
+        }
+
+        // Function to draw squares
+        function drawSquares(page, width, height, squareSizeMm, offsetX) {
+            // Convert mm to points (1 mm = 2.83465 points)
+            const squareSize = parseFloat(squareSizeMm) * 2.83465;
+            
+            // Draw vertical lines
+            for (let x = offsetX; x <= offsetX + width; x += squareSize) {
+                page.drawLine({
+                    start: { x: x, y: 0 },
+                    end: { x: x, y: height },
+                    thickness: 0.5,
+                    color: PDFLib.rgb(0.7, 0.7, 0.7),
+                });
+            }
+            
+            // Draw horizontal lines
+            for (let y = 0; y <= height; y += squareSize) {
+                page.drawLine({
+                    start: { x: offsetX, y: y },
+                    end: { x: offsetX + width, y: y },
+                    thickness: 0.5,
+                    color: PDFLib.rgb(0.7, 0.7, 0.7),
+                });
+            }
+        }
+
+        // Toggle help text visibility
+        // Hover tooltip logic
+        // Hover tooltip logic (supports data-tooltip-align="right")
+        // Hover tooltip logic — always top-right anchor, no arrow
+        let activeTooltip = null;
+
+        document.querySelectorAll('.help-icon').forEach(icon => {
+            icon.addEventListener('mouseenter', function() {
+                // Remove any existing tooltip
+                if (activeTooltip) activeTooltip.remove();
+
+                // Create tooltip element
+                const tooltip = document.createElement('div');
+                tooltip.className = 'tooltip';
+                tooltip.textContent = this.getAttribute('data-tooltip') || '';
+                document.body.appendChild(tooltip);
+
+                // Measure element and tooltip
+                const rect = this.getBoundingClientRect();
+                const scrollX = window.scrollX || window.pageXOffset;
+                const scrollY = window.scrollY || window.pageYOffset;
+                const tooltipRect = tooltip.getBoundingClientRect();
+
+                // Position: place tooltip below the icon, and align the tooltip's top-right corner
+                // with the icon's left edge (so the tooltip appears to the left of the icon).
+                let top = rect.bottom + scrollY + 8; // vertical gap
+                let left = rect.left + scrollX - 125;
+                
+                // Clamp so it stays inside viewport horizontally
+                if (left < 10) left = 10;
+                const screenWidth = window.innerWidth;
+                if (left + tooltipRect.width > screenWidth - 10) {
+                    left = screenWidth - tooltipRect.width - 10;
+                }
+
+                // Apply position and show
+                tooltip.style.left = `${left}px`;
+                tooltip.style.top = `${top}px`;
+                tooltip.style.display = 'block';
+
+                activeTooltip = tooltip;
+            });
+
+            icon.addEventListener('mouseleave', function() {
+                if (activeTooltip) {
+                    setTimeout(() => {
+                        if (activeTooltip) {
+                            activeTooltip.remove();
+                            activeTooltip = null;
+                        }
+                    }, 150);
+                }
+            });
+        });
+
+        // Hide tooltip when clicking anywhere else (keeps existing behavior)
+        document.addEventListener('click', function(e) {
+            if (activeTooltip && !e.target.classList.contains('help-icon')) {
+                activeTooltip.remove();
+                activeTooltip = null;
+            }
+        });
+
+
+
+
+    </script>
+    <div id="toast" class="toast">⚠️ Please upload a PDF file before continuing.</div>
+
+</body>
+</html>
