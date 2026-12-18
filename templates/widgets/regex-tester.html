@@ -1,0 +1,40 @@
+<div class="tool-options-grid">
+  <div>
+    <label for="rx-pattern" class="tool-label">Regular Expression</label>
+    <input type="text" id="rx-pattern" class="tool-input" value="\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b" placeholder="Enter regex pattern...">
+  </div>
+  <div>
+    <label for="rx-flags" class="tool-label">Flags (g, i, m, s, u)</label>
+    <input type="text" id="rx-flags" class="tool-input" value="gi" placeholder="gi" style="max-width:140px;">
+  </div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-bottom:var(--space-md);">
+  <span style="font-size:0.84rem;color:var(--muted);align-self:center;">Presets:</span>
+  <button type="button" class="btn btn-sm btn-secondary" data-rx="\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b">Email</button>
+  <button type="button" class="btn btn-sm btn-secondary" data-rx="https?:\/\/[^\s/$.?#].[^\s]*">URL</button>
+  <button type="button" class="btn btn-sm btn-secondary" data-rx="\b(?:\d{1,3}\.){3}\d{1,3}\b">IPv4</button>
+  <button type="button" class="btn btn-sm btn-secondary" data-rx="#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})\b">Hex Color</button>
+  <button type="button" class="btn btn-sm btn-secondary" data-rx="\d{4}-\d{2}-\d{2}">ISO Date</button>
+</div>
+
+<div class="tool-form-group">
+  <label for="rx-text" class="tool-label">Test String</label>
+  <textarea id="rx-text" class="tool-textarea" style="min-height:130px;">Contact support@oldlane17.com or admin@tools.oldlane17.com.
+Visit https://tools.oldlane17.com — colors #02133e and #a0a0ff on 2026-12-18.</textarea>
+</div>
+
+<div class="tool-result-group">
+  <div class="tool-result-header">
+    <span class="tool-label" style="margin-bottom:0">Highlighted Matches</span>
+    <span id="rx-count" class="tool-label-extra">0 matches</span>
+  </div>
+  <div id="rx-highlighted" class="tool-result-box" style="white-space:pre-wrap;word-break:break-word;"></div>
+</div>
+
+<div class="tool-result-group">
+  <span class="tool-label">Match Details &amp; Capture Groups</span>
+  <div id="rx-groups" style="font-family:var(--font-mono);font-size:0.86rem;color:var(--muted);"></div>
+</div>
+
+<div id="rx-status" class="tool-status-message" aria-live="polite"></div>

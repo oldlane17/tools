@@ -1,0 +1,124 @@
+<div id="pdf-dropzone" class="file-dropzone">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+    <polyline points="14 2 14 8 20 8"></polyline>
+    <line x1="12" y1="18" x2="12" y2="12"></line>
+    <line x1="9" y1="15" x2="15" y2="15"></line>
+  </svg>
+  <p id="pdf-file-label"><strong>Click to choose a PDF file</strong> or drag &amp; drop your lecture slides or document here</p>
+  <input type="file" id="pdf-file-input" accept="application/pdf" style="display:none">
+</div>
+
+<div class="tool-options-grid">
+  <div>
+    <label for="pdf-side-select" class="tool-label">
+      <span>Original Page Position</span>
+      <span class="tool-label-extra">Handedness</span>
+    </label>
+    <select id="pdf-side-select" class="tool-select">
+      <option value="left">Left (Notes on Right — Right-handed)</option>
+      <option value="right">Right (Notes on Left — Left-handed)</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="pdf-line-style" class="tool-label">
+      <span>Note Area Pattern</span>
+      <span class="tool-label-extra">Ruling</span>
+    </label>
+    <select id="pdf-line-style" class="tool-select">
+      <option value="none">Blank (No Lines)</option>
+      <option value="horizontal" selected>Horizontal Lines (Ruled)</option>
+      <option value="squares">Grid Squares (5mm × 5mm)</option>
+      <option value="dots">Dotted Grid (Bullet Journal)</option>
+    </select>
+  </div>
+</div>
+
+<div class="tool-form-group">
+  <span class="tool-label">Note Area Background Color</span>
+  <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:center;">
+    <label class="category-chip" style="cursor:pointer;">
+      <input type="radio" name="pdf-blank-color" value="white" checked style="accent-color:var(--accent);">
+      <span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#ffffff;border:1px solid var(--border-strong);"></span>
+      <span>White</span>
+    </label>
+    <label class="category-chip" style="cursor:pointer;">
+      <input type="radio" name="pdf-blank-color" value="cream" style="accent-color:var(--accent);">
+      <span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#fdfbf7;border:1px solid var(--border-strong);"></span>
+      <span>Cream Paper</span>
+    </label>
+    <label class="category-chip" style="cursor:pointer;">
+      <input type="radio" name="pdf-blank-color" value="gray" style="accent-color:var(--accent);">
+      <span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#cccccc;border:1px solid var(--border-strong);"></span>
+      <span>Light Gray</span>
+    </label>
+    <label class="category-chip" style="cursor:pointer;">
+      <input type="radio" name="pdf-blank-color" value="blue" style="accent-color:var(--accent);">
+      <span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#e5f2ff;border:1px solid var(--border-strong);"></span>
+      <span>Soft Blue</span>
+    </label>
+    <label class="category-chip" style="cursor:pointer;">
+      <input type="radio" name="pdf-blank-color" value="custom" style="accent-color:var(--accent);">
+      <span id="pdf-custom-swatch" style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#ffffff;border:1px solid var(--border-strong);"></span>
+      <span>Custom</span>
+    </label>
+    <div id="pdf-custom-color-wrap" style="display:none;align-items:center;gap:0.5rem;">
+      <input type="color" id="pdf-custom-color" value="#ffffff" aria-label="Custom note area color" style="width:42px;height:32px;border:1px solid var(--accent);border-radius:var(--radius-sm);background:transparent;cursor:pointer;padding:0;">
+    </div>
+  </div>
+</div>
+
+<!-- Customize Toggle & Advanced Settings -->
+<div style="margin-bottom:var(--space-md);">
+  <button type="button" id="pdf-customize-toggle" class="btn btn-secondary btn-sm" aria-expanded="false">Customize Dimensions &amp; Spacing</button>
+</div>
+
+<div id="pdf-customize-panel" class="tool-options-grid" style="display:none;">
+  <div>
+    <label for="pdf-note-width" class="tool-label">
+      <span>Note Area Width</span>
+      <span id="pdf-note-width-val" class="tool-label-extra">100%</span>
+    </label>
+    <input type="range" id="pdf-note-width" min="10" max="200" value="100" style="width:100%;accent-color:var(--accent);">
+  </div>
+
+  <div>
+    <label for="pdf-line-distance" class="tool-label">
+      <span>Line Distance (mm)</span>
+      <span class="tool-label-extra">5–20 mm</span>
+    </label>
+    <input type="number" id="pdf-line-distance" class="tool-input" min="5" max="20" value="8">
+  </div>
+
+  <div>
+    <label for="pdf-square-size" class="tool-label">
+      <span>Grid / Dot Size (mm)</span>
+      <span class="tool-label-extra">3–15 mm</span>
+    </label>
+    <input type="number" id="pdf-square-size" class="tool-input" min="3" max="15" value="5">
+  </div>
+
+  <div style="display:flex;align-items:center;padding-top:1.25rem;">
+    <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.9rem;cursor:pointer;">
+      <input type="checkbox" id="pdf-divider-line" checked style="accent-color:var(--accent);">
+      <span>Draw divider line between PDF &amp; notes</span>
+    </label>
+  </div>
+</div>
+
+<!-- Live Page Layout Preview -->
+<div style="margin:var(--space-md) 0;padding:var(--space-md);background:var(--code-bg);border:1px solid var(--border-subtle);border-radius:var(--radius-md);">
+  <div class="tool-label" style="margin-bottom:var(--space-sm);">
+    <span>Live Page Layout Preview</span>
+    <span id="pdf-preview-ratio" class="tool-label-extra">1:1 split</span>
+  </div>
+  <div id="pdf-layout-preview" style="display:flex;justify-content:center;align-items:center;min-height:140px;overflow-x:auto;"></div>
+</div>
+
+<div class="tool-actions">
+  <button type="button" id="pdf-process-btn" class="btn btn-primary">Add Note Area &amp; Generate PDF &rarr;</button>
+  <button type="button" id="pdf-download-btn" class="btn btn-secondary" style="display:none;">Download PDF with Note Area</button>
+</div>
+
+<div id="pdf-status" class="tool-status-message" aria-live="polite"></div>

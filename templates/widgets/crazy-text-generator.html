@@ -1,0 +1,25 @@
+<div class="tool-form-group">
+  <label for="crazy-input" class="tool-label">
+    <span>Input Text</span>
+    <span class="tool-label-extra">Transforms live as you type</span>
+  </label>
+  <textarea id="crazy-input" class="tool-textarea" style="min-height:110px;" placeholder="Type anything here to transform into inverted, upside-down, zalgo, vaporwave, or Unicode fonts...">Old Lane 17 Tools</textarea>
+</div>
+
+<div class="tool-options-grid">
+  <div>
+    <label for="crazy-zalgo-level" class="tool-label">
+      <span>Zalgo / Glitch Intensity</span>
+      <span id="crazy-zalgo-val" class="tool-label-extra">Medium (4)</span>
+    </label>
+    <input type="range" id="crazy-zalgo-level" min="1" max="12" value="4" style="width:100%;accent-color:var(--accent);">
+  </div>
+  <div style="display:flex;align-items:flex-end;gap:var(--space-sm);">
+    <button type="button" id="crazy-example-btn" class="btn btn-secondary btn-sm">Try an example</button>
+    <button type="button" id="crazy-clear-btn" class="btn btn-secondary btn-sm">Clear</button>
+  </div>
+</div>
+
+<div id="crazy-results-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:var(--space-md);margin-top:var(--space-md);"></div>
+
+<div id="crazy-status" class="tool-status-message" aria-live="polite"></div>

@@ -84,6 +84,27 @@
         res = tokens.map(w => w.toUpperCase()).join("_");
         break;
       }
+      case "invert": {
+        res = Array.from(text).map(c =>
+          c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()
+        ).join("");
+        break;
+      }
+      case "alternating": {
+        let toggle = false;
+        res = Array.from(text).map(c => {
+          if (/[a-zA-Z]/.test(c)) {
+            toggle = !toggle;
+            return toggle ? c.toLowerCase() : c.toUpperCase();
+          }
+          return c;
+        }).join("");
+        break;
+      }
+      case "reverse": {
+        res = Array.from(text).reverse().join("");
+        break;
+      }
     }
 
     inputEl.value = res;

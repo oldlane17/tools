@@ -183,10 +183,10 @@
     "slug": "text-case-converter",
     "type": "internal",
     "name": "Text Case Converter & Counter",
-    "short": "Transform text between camelCase, snake_case, kebab-case, Title Case, and calculate words and characters.",
-    "description": "Online text case converter and word counter. Switch between UPPERCASE, lowercase, camelCase, snake_case, PascalCase, kebab-case and inspect stats.",
+    "short": "Transform text between camelCase, snake_case, kebab-case, iNVERT cASE, aLtErNaTiNg, and count words.",
+    "description": "Online text case converter and word counter. Switch between UPPERCASE, lowercase, iNVERT cASE, aLtErNaTiNg, camelCase, snake_case, kebab-case and inspect stats.",
     "category": "text-utilities",
-    "keywords": ["case converter", "camelcase to snake case", "title case generator", "word counter", "character counter", "text formatter"],
+    "keywords": ["case converter", "invert case", "swap case", "camelcase to snake case", "title case generator", "word counter", "character counter", "text formatter"],
     "icon": "type",
     "howTo": [
       { "title": "Enter Your Text", "text": "Type or paste your text into the text area." },
@@ -196,7 +196,7 @@
     "faq": [
       {
         "q": "What casing conventions are supported?",
-        "a": "We support camelCase (myVariableName), snake_case (my_variable_name), kebab-case (my-variable-name), PascalCase (MyVariableName), Title Case, Sentence case, UPPERCASE, and lowercase."
+        "a": "We support UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, iNVERT cASE (swaps small to big and big to small), aLtErNaTiNg cAsE, and Reverse Text."
       },
       {
         "q": "How is reading time calculated?",
@@ -513,5 +513,195 @@
     "videoSlider": false,
     "datePublished": "2026-11-15",
     "dateModified": "2026-11-15"
+  },
+  {
+    "slug": "pdf-note-area",
+    "type": "internal",
+    "name": "PDF Note Area & Margin Adder",
+    "short": "Add lined, gridded, dotted, or blank note-taking margins beside every page of any PDF.",
+    "description": "Free online PDF note area tool. Extend PDF pages with ruled lines, 5mm grid squares, dotted paper, or blank space for tablet and handwritten notes. 100% client-side.",
+    "category": "design-craft",
+    "keywords": ["pdf note area", "add margin to pdf", "pdf note taking", "ruled pdf generator", "lecture slides note margin", "ipad pdf notes", "pdf margin expander"],
+    "icon": "file-text",
+    "howTo": [
+      { "title": "Upload Your PDF", "text": "Drop any PDF lecture slide deck, worksheet, or paper into the upload zone. Nothing leaves your browser." },
+      { "title": "Choose Position & Ruling", "text": "Place the original page on the Left (for right-handed note-taking) or Right (for left-handed writers), then pick Blank, Horizontal Lines, Grid Squares, or Dotted Grid." },
+      { "title": "Customize & Download", "text": "Pick a paper color (White, Cream, Gray, Soft Blue, or Custom) and fine-tune note width (10%–200%) and line/grid spacing in mm before downloading." }
+    ],
+    "faq": [
+      {
+        "q": "Why add a note area next to PDF pages?",
+        "a": "Lecture slides and academic papers rarely leave enough margin for handwritten annotations on an iPad, reMarkable, or printed binder. Expanding the page width creates clean ruled or gridded space right next to each slide."
+      },
+      {
+        "q": "Are my PDF documents uploaded to a server?",
+        "a": "No. The PDF is parsed, expanded, and re-serialized 100% locally in your browser memory using pdf-lib. Your files never leave your computer."
+      },
+      {
+        "q": "How do I choose between Left and Right original page position?",
+        "a": "If you are right-handed, choose 'Left' so the blank note area appears on the right side. If you are left-handed, choose 'Right' so the note area appears on the left."
+      },
+      {
+        "q": "Can I customize the line distance and grid square size?",
+        "a": "Yes! Click 'Customize Dimensions & Spacing' to adjust the note area width from 10% to 200%, set horizontal line spacing in millimeters (5–20 mm), and set grid or dot spacing (3–15 mm)."
+      }
+    ],
+    "related": ["image-converter", "unit-converter", "vectorcutter"],
+    "python": {
+      "enabled": false
+    },
+    "videoSlider": false,
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18"
+  },
+  {
+    "slug": "crazy-text-generator",
+    "type": "internal",
+    "name": "Crazy Text & Unicode Modifier",
+    "short": "Invert case, flip text upside-down, add Zalgo glitch effects, Morse code, and Unicode fonts.",
+    "description": "Free online crazy text generator. Invert small to big & big to small letters, flip text upside-down, generate Zalgo glitch text, Vaporwave fullwidth, Fraktur, and Morse code.",
+    "category": "text-utilities",
+    "keywords": ["crazy text generator", "invert case", "upside down text", "zalgo text generator", "glitch text", "unicode font generator", "vaporwave text", "morse code translator"],
+    "icon": "sparkles",
+    "howTo": [
+      { "title": "Enter Any Text", "text": "Type or paste your text into the input box. Every transformation updates instantaneously." },
+      { "title": "Tune Glitch Chaos", "text": "Adjust the Zalgo / Glitch intensity slider if you want subtle or extreme combining diacritics." },
+      { "title": "One-Click Copy", "text": "Click 'Copy' on any card (Invert Case, Upside-Down, Bold Serif, Fraktur, Circled, Morse) to paste it anywhere." }
+    ],
+    "faq": [
+      {
+        "q": "What does Invert Case do?",
+        "a": "Invert Case (also known as Swap Case) converts every lowercase letter to uppercase and every uppercase letter to lowercase (e.g. 'Hello World' becomes 'hELLO wORLD')."
+      },
+      {
+        "q": "How do Unicode fonts work without installing a font?",
+        "a": "Instead of CSS styling, the generator maps standard ASCII letters to dedicated Unicode Mathematical Alphanumeric Symbols, Enclosed Alphanumerics, and Halfwidth/Fullwidth forms so they stay styled when pasted into bios, chats, or code comments."
+      },
+      {
+        "q": "How does upside-down text work?",
+        "a": "It reverses the character order and replaces each letter, digit, and punctuation mark with its visually inverted Unicode counterpart."
+      }
+    ],
+    "related": ["text-case-converter", "text-to-dna", "base64-converter", "binary-hex-converter"],
+    "python": {
+      "enabled": true,
+      "file": "snippets/crazy-text-generator.py",
+      "difficulty": "beginner",
+      "intro": "Swap letter casing with str.swapcase() and map characters to flipped Unicode equivalents in pure Python.",
+      "tip": "Python's built-in str.swapcase() handles Unicode case inversion in a single method call.",
+      "exampleInput": "invert_case('Old Lane 17')",
+      "exampleOutput": "'oLD lANE 17'"
+    },
+    "videoSlider": false,
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18"
+  },
+  {
+    "slug": "password-generator",
+    "type": "internal",
+    "name": "Password & Passphrase Generator",
+    "short": "Generate cryptographically secure random passwords and memorable multi-word passphrases.",
+    "description": "Free client-side password and passphrase generator powered by Web Crypto CSPRNG. Calculate entropy bits, customize character sets, and avoid ambiguous characters.",
+    "category": "encoding-hashing",
+    "keywords": ["password generator", "passphrase generator", "secure random password", "entropy calculator", "csprng password", "strong password maker"],
+    "icon": "shield",
+    "howTo": [
+      { "title": "Pick Password or Passphrase", "text": "Choose 'Random Password' for maximum character density or 'Passphrase (Words)' for easy-to-type Diceware-style phrases." },
+      { "title": "Configure Rules", "text": "Adjust length or word count, toggle uppercase, lowercase, digits, symbols, and optionally exclude ambiguous characters like 0/O or 1/l." },
+      { "title": "Copy Securely", "text": "Check the estimated entropy in bits and click 'Copy'. Generation uses window.crypto.getRandomValues locally." }
+    ],
+    "faq": [
+      {
+        "q": "Is this password generator cryptographically secure?",
+        "a": "Yes. It uses the browser's Web Crypto API (window.crypto.getRandomValues) with rejection sampling to guarantee uniform, unbiased randomness."
+      },
+      {
+        "q": "How many bits of entropy is considered strong?",
+        "a": "72+ bits is strong for standard accounts; 100+ bits is recommended for master passwords, encryption keys, and sensitive developer credentials."
+      }
+    ],
+    "related": ["hash-generator", "base64-converter", "binary-hex-converter"],
+    "python": {
+      "enabled": true,
+      "file": "snippets/password-generator.py",
+      "difficulty": "beginner",
+      "intro": "Generate cryptographically strong passwords in Python using the standard-library secrets module.",
+      "tip": "Never use Python's random module for passwords—always use secrets.choice(), which draws from your OS CSPRNG.",
+      "exampleInput": "generate_password(20)",
+      "exampleOutput": "'k9#Vm2@pQx7!Lw4&Zr8N'"
+    },
+    "videoSlider": false,
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18"
+  },
+  {
+    "slug": "qr-code-generator",
+    "type": "internal",
+    "name": "QR Code Generator (PNG & SVG)",
+    "short": "Create crisp, customizable QR codes for URLs, text, or Wi-Fi and export as PNG or vector SVG.",
+    "description": "Free online QR code generator. Customize foreground and background colors, choose error correction level (L/M/Q/H), and download high-resolution PNG or SVG.",
+    "category": "design-craft",
+    "keywords": ["qr code generator", "svg qr code", "png qr code", "custom color qr code", "free qr maker", "vector qr code"],
+    "icon": "qr-code",
+    "howTo": [
+      { "title": "Enter Content", "text": "Paste any URL, plain text, contact card, or Wi-Fi string into the input box." },
+      { "title": "Customize Style & Error Correction", "text": "Pick foreground/background colors, export resolution (160px–800px), and error correction level (L, M, Q, or H)." },
+      { "title": "Download PNG or SVG", "text": "Click 'Download SVG' for infinitely scalable print vectors or 'Download PNG' for raster images." }
+    ],
+    "faq": [
+      {
+        "q": "Should I download SVG or PNG?",
+        "a": "Choose SVG if you are placing the QR code in print materials, Illustrator, Inkscape, or laser engraving—it scales to any size with zero blur. Choose PNG for quick sharing or slides."
+      },
+      {
+        "q": "What does Error Correction Level mean?",
+        "a": "Higher error correction (Q = 25%, H = 30%) adds redundancy so the QR code remains scannable even if partially covered or scratched."
+      }
+    ],
+    "related": ["color-converter", "image-converter", "url-timestamp-converter"],
+    "python": {
+      "enabled": false
+    },
+    "videoSlider": false,
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18"
+  },
+  {
+    "slug": "regex-tester",
+    "type": "internal",
+    "name": "Regex Tester & Match Highlighter",
+    "short": "Test regular expressions in real time with match highlighting, capture groups, and developer presets.",
+    "description": "Free online regular expression tester. Debug regex patterns with live match highlighting, capture group inspection, flags (g, i, m, s, u), and common presets.",
+    "category": "text-utilities",
+    "keywords": ["regex tester", "regular expression debugger", "regex match highlighter", "regex presets", "capture groups tester", "javascript regex"],
+    "icon": "regex",
+    "howTo": [
+      { "title": "Enter Pattern & Flags", "text": "Type your regular expression and flags (e.g. gi), or click a preset such as Email, URL, IPv4, Hex Color, or ISO Date." },
+      { "title": "Provide Test Text", "text": "Paste sample logs, code, or text into the Test String area." },
+      { "title": "Inspect Matches & Groups", "text": "View highlighted matches inline along with exact character offsets and capture group values below." }
+    ],
+    "faq": [
+      {
+        "q": "Which regex flags are supported?",
+        "a": "You can use standard JavaScript RegExp flags: g (global), i (case-insensitive), m (multiline ^/$), s (dotAll), u (Unicode), and y (sticky)."
+      },
+      {
+        "q": "Does my test text leave my browser?",
+        "a": "No. All pattern compilation and matching happens locally in your browser's JavaScript engine."
+      }
+    ],
+    "related": ["text-case-converter", "data-converter", "url-timestamp-converter"],
+    "python": {
+      "enabled": true,
+      "file": "snippets/regex-tester.py",
+      "difficulty": "beginner",
+      "intro": "Extract and validate patterns in Python using the standard-library re module.",
+      "tip": "Always prefix regex strings with r'...' (raw strings) in Python so backslashes are not interpreted as escape sequences.",
+      "exampleInput": "find_matches(r'\\b[\\w.%+-]+@[\\w.-]+\\.[A-Za-z]{2,}\\b', text)",
+      "exampleOutput": "['hello@oldlane17.com', 'dev@tools.oldlane17.com']"
+    },
+    "videoSlider": false,
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18"
   }
 ]
