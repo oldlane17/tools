@@ -135,7 +135,9 @@ function generateStructure() {
   footer = footer.replaceAll('{{resourcesBase}}', site.resourcesBase);
   write('structure/footer.html', footer);
 
-  console.log('  [ok] Generated /structure/header.html and /structure/footer.html');
+  write('structure/messages.html', getTmpl('messages.html'));
+
+  console.log('  [ok] Generated /structure/header.html, footer.html, and messages.html');
 }
 
 function getPromoForSlug(slug) {
