@@ -427,10 +427,14 @@ function generateTools() {
         const highlighted = hljs.highlight(rawPython, { language: 'python' }).value;
         content = content.replace('{{{pythonCodeHighlighted}}}', highlighted);
 
-        content = content.replace(/\{\{#if tool\.python\.enabled\}\}([\s\S]*?)\{\{\/if\}\}/, '$1');
-        content = content.replace(/\{\{#if tool\.python\.exampleInput\}\}([\s\S]*?)\{\{\/if\}\}/, '$1');
+        content = content.replace(/\{\{#if tool\.python\.enabled\}\}([\s\S]*)\{\{\/if\}\}/, '$1');
+        if (tool.python.exampleInput) {
+          content = content.replace(/\{\{#if tool\.python\.exampleInput\}\}([\s\S]*?)\{\{\/if\}\}/, '$1');
+        } else {
+          content = content.replace(/\{\{#if tool\.python\.exampleInput\}\}[\s\S]*?\{\{\/if\}\}/, '');
+        }
       } else {
-        content = content.replace(/\{\{#if tool\.python\.enabled\}\}[\s\S]*?\{\{\/if\}\}/, '');
+        content = content.replace(/\{\{#if tool\.python\.enabled\}\}[\s\S]*\{\{\/if\}\}/, '');
       }
     }
 
