@@ -101,7 +101,7 @@
             <span>Original Size: <strong>${(origSize / 1024).toFixed(1)} KB</strong></span>
             <span>Converted Size: <strong>${(newSize / 1024).toFixed(1)} KB</strong></span>
             <span style="color:${isSmaller ? 'var(--success)' : 'var(--muted)'}">
-              ${isSmaller ? `🎉 Saved ${diff}%` : `+${Math.abs(diff)}%`}
+              ${isSmaller ? `Saved ${diff}%` : `+${Math.abs(diff)}%`}
             </span>
           </div>
         `;

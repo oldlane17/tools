@@ -1,18 +1,43 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
+  {{#if gtmId}}
+  <!-- Google tag (gtag.js) with Google Consent Mode v2 -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    try {
+      var _stored = localStorage.getItem('oldlane_cookie_consent');
+      if (_stored) {
+        var _prefs = JSON.parse(_stored);
+        gtag('consent', 'default', {
+          'analytics_storage': _prefs.analytics ? 'granted' : 'denied',
+          'ad_storage': _prefs.marketing ? 'granted' : 'denied',
+          'ad_user_data': _prefs.marketing ? 'granted' : 'denied',
+          'ad_personalization': _prefs.marketing ? 'granted' : 'denied'
+        });
+      }
+    } catch(e) {}
+    gtag('js', new Date());
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id={{gtmId}}"></script>
+  {{/if}}
+
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#02133e">
+  <meta name="color-scheme" content="dark">
 
   <title>{{title}}</title>
   <meta name="description" content="{{description}}">
+  {{#if keywords}}<meta name="keywords" content="{{keywords}}">{{/if}}
+  <meta name="author" content="Old Lane 17">
+  <meta name="robots" content="{{robots}}">
   <link rel="canonical" href="{{canonicalUrl}}">
-
-  <meta name='admaven-placement' content=Bpja9qHU7>
 
   <!-- Open Graph -->
   <meta property="og:type" content="{{ogType}}">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="{{title}}">
   <meta property="og:description" content="{{description}}">
   <meta property="og:url" content="{{canonicalUrl}}">
@@ -25,9 +50,8 @@
   <meta name="twitter:description" content="{{description}}">
   <meta name="twitter:image" content="{{ogImage}}">
 
-  <!-- Preconnect to asset CDN and Adcash -->
+  <!-- Preconnect to shared asset CDN -->
   <link rel="preconnect" href="https://ressources.oldlane17.com" crossorigin>
-  <link rel="preconnect" href="https://acscdn.com" crossorigin>
 
   <!-- 1. Dark theme initialization before first paint -->
   <script src="/assets/js/theme-init.js"></script>
@@ -37,17 +61,15 @@
   <link rel="icon" type="image/png" href="{{resourcesBase}}/branding/favicon.png">
   <link rel="apple-touch-icon" href="{{resourcesBase}}/branding/favicon.png">
 
-  <!-- 3. Stylesheets: shared first, local tokens and overrides last -->
+  <!-- 3. Stylesheets: shared ressources.oldlane17.com first, local tokens & overrides last -->
   <link rel="stylesheet" href="{{resourcesBase}}/css/main.css">
   <link rel="stylesheet" href="{{resourcesBase}}/css/topnav.css">
   <link rel="stylesheet" href="{{resourcesBase}}/css/footer.css">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/tool.css">
-  <link rel="stylesheet" href="/css/ads.css">
-  <link rel="stylesheet" href="/css/consent.css">
 
-  <!-- 4. Component loader -->
+  <!-- 4. fhinclude.js — synchronous, with local fallback -->
   <script src="{{resourcesBase}}/js/fhinclude.js"></script>
   <script>
     if (typeof loadComponent === "undefined") {
@@ -62,6 +84,10 @@
   {{/if}}
 </head>
 <body {{#if bodyAttrs}}{{{bodyAttrs}}}{{/if}}>
+  {{#if gtmId}}
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{gtmId}}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  {{/if}}
+
   <a href="#main-content" class="skip-link">Skip to content</a>
 
   <!-- Header placeholder injected by fhinclude.js -->

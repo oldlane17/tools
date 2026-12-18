@@ -97,10 +97,10 @@
     const crBlack = getContrast(rgb, { r: 0, g: 0, b: 0 }).toFixed(2);
 
     if (contrastLight) {
-      contrastLight.innerHTML = `On White: <strong>${crWhite}:1</strong> ${crWhite >= 4.5 ? '✅ AA' : '❌ Fail'}`;
+      contrastLight.innerHTML = `On White: <strong>${crWhite}:1</strong> <span style="color:${crWhite >= 4.5 ? 'var(--success)' : 'var(--danger)'}">${crWhite >= 4.5 ? 'PASS (AA)' : 'FAIL'}</span>`;
     }
     if (contrastDark) {
-      contrastDark.innerHTML = `On Black: <strong>${crBlack}:1</strong> ${crBlack >= 4.5 ? '✅ AA' : '❌ Fail'}`;
+      contrastDark.innerHTML = `On Black: <strong>${crBlack}:1</strong> <span style="color:${crBlack >= 4.5 ? 'var(--success)' : 'var(--danger)'}">${crBlack >= 4.5 ? 'PASS (AA)' : 'FAIL'}</span>`;
     }
 
     if (statusEl) {

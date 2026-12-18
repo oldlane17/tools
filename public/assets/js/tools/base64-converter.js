@@ -76,7 +76,7 @@
   });
 
   btnExample?.addEventListener("click", () => {
-    inputEl.value = "The quick brown fox jumps over the lazy dog. 🦊";
+    inputEl.value = "The quick brown fox jumps over the lazy dog.";
     btnEncode.click();
   });
 

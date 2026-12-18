@@ -1,11 +1,10 @@
 /* ============================================================
    base.css — Base typography, layout, shared components
+   Loaded AFTER main.css, topnav.css, footer.css from ressources.oldlane17.com
    ============================================================ */
 
 *, *::before, *::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 html {
@@ -26,6 +25,8 @@ body {
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
+  margin: 0;
+  padding: 0;
 }
 
 /* Skip link for accessibility */
@@ -70,12 +71,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
   margin-bottom: var(--space-sm);
 }
 
 h2 {
-  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
   margin-top: var(--space-xl);
   margin-bottom: var(--space-md);
   padding-bottom: var(--space-xs);
@@ -83,7 +84,7 @@ h2 {
 }
 
 h3 {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   margin-top: var(--space-lg);
   margin-bottom: var(--space-xs);
 }
@@ -94,24 +95,19 @@ p {
 }
 
 .lead {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   color: var(--muted);
   max-width: 760px;
   margin-bottom: var(--space-lg);
 }
 
-/* Layout container */
+/* Layout container (matches wwwol17 main.css + spacing under fixed topnav) */
 .container {
+  flex: 1 0 auto;
   width: 100%;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 0 var(--space-md);
-}
-
-main.container {
-  flex: 1;
-  padding-top: 85px; /* space for fixed topnav */
-  padding-bottom: var(--space-2xl);
+  padding: 96px var(--space-md) var(--space-2xl);
 }
 
 /* Breadcrumbs */
@@ -192,12 +188,12 @@ main.container {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  padding: 0.25rem 0.75rem;
+  padding: 0.3rem 0.85rem;
   border-radius: 9999px;
   background-color: var(--btn);
   border: 1px solid var(--border-subtle);
   color: var(--accent);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 500;
   text-decoration: none;
   transition: all var(--transition-fast);
@@ -226,13 +222,16 @@ main.container {
 .search-box-wrapper input {
   width: 100%;
   padding: 0.85rem 1rem 0.85rem 2.85rem;
-  font-size: 1.05rem;
+  font-size: 1rem;
   background-color: var(--btn);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   color: var(--text-bright);
   font-family: inherit;
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.search-box-wrapper input::placeholder {
+  color: var(--muted);
 }
 .search-box-wrapper input:focus {
   border-color: var(--accent);
@@ -244,8 +243,8 @@ main.container {
   left: 1rem;
   top: 50%;
   transform: translateY(-50%);
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.2rem;
+  height: 1.2rem;
   stroke: var(--muted);
   pointer-events: none;
 }
@@ -253,7 +252,7 @@ main.container {
 /* Tool Grid & Cards */
 .tools-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
   gap: var(--space-lg);
   margin-top: var(--space-lg);
 }
@@ -285,13 +284,59 @@ main.container {
   margin-bottom: var(--space-sm);
 }
 .tool-card-icon {
-  font-size: 1.85rem;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-md);
+  background-color: rgba(160, 160, 255, 0.12);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.tool-card-icon svg,
+.tool-inline-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tool-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+.tool-title-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-md);
+  background-color: rgba(160, 160, 255, 0.12);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.tool-title-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .tool-card-title {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   color: var(--text-bright);
   margin: 0;
+  border-bottom: none;
+  padding-bottom: 0;
   transition: color var(--transition-fast);
 }
 .tool-card:hover .tool-card-title {
@@ -307,6 +352,7 @@ main.container {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-sm);
   margin-top: auto;
   font-size: 0.8rem;
   color: var(--muted);
@@ -320,6 +366,7 @@ main.container {
   border-radius: var(--radius-sm);
   background: rgba(160, 160, 255, 0.15);
   color: var(--accent);
+  white-space: nowrap;
 }
 .tool-type-badge.external {
   background: rgba(81, 207, 102, 0.15);
@@ -331,6 +378,7 @@ main.container {
   list-style: none;
   counter-reset: step-counter;
   margin: var(--space-md) 0 var(--space-xl);
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
@@ -372,8 +420,9 @@ main.container {
   padding: var(--space-md) var(--space-lg);
 }
 .faq-question {
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   color: var(--text-bright);
+  margin-top: 0;
   margin-bottom: var(--space-xs);
 }
 .faq-answer {
@@ -389,94 +438,294 @@ main.container {
   border-top: 1px solid var(--border-subtle);
 }
 
-/* Header & Topnav overrides matching wwwol17 */
-.topnav {
-  position: fixed;
-  top: 10px;
-  left: 20px;
-  right: 20px;
-  border-radius: 15px;
-  padding: 10px 20px;
-  z-index: 999;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: rgba(2, 19, 62, 0.94);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(160, 160, 255, 0.2);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
-  transition: transform 0.3s ease;
-}
-.topnav.nav-up {
-  transform: translateY(-120%);
-}
-.nav-logo-link {
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-}
-.nav-logo-desktop {
-  height: 38px;
-  width: auto;
-  color: #ffffff;
-}
-.nav-logo-mobile {
-  display: none;
-  height: 34px;
-  width: auto;
-  color: #ffffff;
-}
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-}
-.nav-right a {
-  color: var(--text);
-  font-weight: 500;
-  font-size: 0.95rem;
-  text-decoration: none;
-  padding: 0.4rem 0.6rem;
-  border-radius: var(--radius-sm);
-  transition: color var(--transition-fast);
-}
-.nav-right a:hover, .nav-right a.active {
-  color: var(--accent);
-}
-.hamburger {
-  display: none;
+/* ============================================================
+   HEADER, HAMBURGER & SIDENAV — Parity with www.oldlane17.com
+   ============================================================ */
+.hamburger.b-container {
+  display: block !important;
+  z-index: 2010 !important;
+  transition: top 0.3s ease-in-out !important;
 }
 
-/* Shared footer styling */
-footer[aria-label="Site footer"] {
-  background-color: var(--bg);
-  border-top: 1px solid var(--border-subtle);
-  padding: var(--space-2xl) var(--space-md);
-  margin-top: auto;
-  color: var(--muted);
-  font-size: 0.9rem;
+.topnav {
+  background-color: rgba(24, 42, 105, 0.65) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(160, 160, 255, 0.2) !important;
+  transition: top 0.3s ease-in-out !important;
 }
-.footer-row-container {
-  max-width: 1180px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
+
+.topnav.nav-up {
+  top: -110px !important;
+}
+
+.hamburger.b-container.nav-up {
+  top: -100px !important;
+}
+
+/* Logo styling matching wwwol17 */
+.nav-logo-link {
+  display: inline-flex;
   align-items: center;
-  text-align: center;
+  color: #a0a0ff !important;
+  text-decoration: none;
+  padding: 0 !important;
+  background: transparent !important;
+  transition: color 0.2s ease, transform 0.2s ease, filter 0.2s ease;
 }
-footer nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-sm) var(--space-lg);
+.nav-logo-link:hover {
+  color: #ffffff !important;
+  filter: drop-shadow(0 0 10px rgba(160, 160, 255, 0.5));
+  background: transparent !important;
 }
-footer nav a {
-  color: var(--muted);
-  font-size: 0.88rem;
+.nav-logo-wrap {
+  display: inline-flex;
+  align-items: center;
 }
-footer nav a:hover {
-  color: var(--accent);
+.nav-logo-desktop-wrap {
+  display: inline-flex;
+}
+.nav-logo-mobile-wrap {
+  display: none;
+}
+.nav-logo-desktop {
+  display: block;
+  height: 36px;
+  width: auto;
+}
+.nav-logo-mobile {
+  display: block;
+  height: 34px;
+  width: auto;
+}
+
+/* Desktop Header (>= 902px) */
+@media (min-width: 902px) {
+  .topnav {
+    position: fixed !important;
+    top: 10px !important;
+    left: 20px !important;
+    right: 20px !important;
+    height: 56px !important;
+    min-height: 56px !important;
+    max-height: 56px !important;
+    padding: 0 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    border-radius: 15px !important;
+  }
+
+  .hamburger.b-container {
+    display: block !important;
+    position: fixed !important;
+    top: 27px !important;
+    left: 40px !important;
+    width: 30px !important;
+    height: 22px !important;
+    margin: 0 !important;
+    z-index: 2010 !important;
+  }
+
+  .topnav .nav-left {
+    margin-left: 48px !important;
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+  }
+
+  .topnav .nav-right {
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+    gap: 6px !important;
+  }
+}
+
+/* Mobile & Tablet Header (<= 901px) */
+@media (max-width: 901px) {
+  .topnav {
+    position: fixed !important;
+    top: 10px !important;
+    left: 14px !important;
+    right: 14px !important;
+    height: 56px !important;
+    min-height: 56px !important;
+    max-height: 56px !important;
+    padding: 0 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    border-radius: 15px !important;
+  }
+
+  .hamburger.b-container {
+    display: block !important;
+    position: fixed !important;
+    top: 27px !important;
+    left: 28px !important;
+    width: 30px !important;
+    height: 22px !important;
+    margin: 0 !important;
+    z-index: 2010 !important;
+  }
+
+  .topnav .nav-left {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 100% !important;
+  }
+
+  .nav-logo-desktop-wrap {
+    display: none !important;
+  }
+
+  .nav-logo-mobile-wrap {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 100% !important;
+  }
+
+  .nav-logo-mobile {
+    display: block !important;
+    height: 34px !important;
+    width: auto !important;
+    max-width: 46px !important;
+  }
+
+  .topnav .nav-right {
+    display: none !important;
+  }
+
+  .container {
+    padding: 84px var(--space-md) var(--space-xl);
+  }
+}
+
+/* Sidenav Slide-in Drawer (matches wwwol17) */
+#mySidenav {
+  padding-top: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  background-color: #02133e !important;
+  background: linear-gradient(180deg, #02133e 0%, #08112a 100%) !important;
+  box-shadow: 6px 0 32px rgba(0, 0, 0, 0.45) !important;
+  border-right: 1px solid rgba(160, 160, 255, 0.18) !important;
+  border-radius: 0 24px 24px 0 !important;
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease !important;
+  z-index: 2500 !important;
+  overflow-x: hidden !important;
+}
+
+.sidenav-brand {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 22px 18px 16px 20px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  margin-bottom: 8px !important;
+  min-height: 64px !important;
+  box-sizing: border-box !important;
+  width: 250px !important;
+}
+
+.sidenav-logo-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  color: #a0a0ff !important;
+  text-decoration: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 0 !important;
+}
+
+.sidenav-logo-link svg {
+  height: 28px !important;
+  width: auto !important;
+  max-width: 145px !important;
+  fill: currentColor !important;
+  display: block !important;
+}
+
+.sidenav-close-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 8px !important;
+  width: 32px !important;
+  height: 32px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #ffffff !important;
+  font-size: 1.4rem !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  transition: all 0.2s ease !important;
+}
+
+.sidenav-close-btn:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  transform: rotate(90deg) !important;
+  color: #ffffff !important;
+}
+
+#mySidenav .sidenav-content {
+  padding: 6px 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  overflow-y: auto !important;
+  width: 250px !important;
+  box-sizing: border-box !important;
+}
+
+#mySidenav .sidenav-content a {
+  font-size: 0.98rem !important;
+  font-weight: 500 !important;
+  padding: 11px 16px !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  text-decoration: none !important;
+  display: flex !important;
+  align-items: center !important;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  white-space: nowrap !important;
+}
+
+#mySidenav .sidenav-content a:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  padding-left: 20px !important;
+  transform: translateX(3px) !important;
+}
+
+/* Footer mobile responsiveness (prevent footer.css white-space: nowrap overflow) */
+.footer-row-1 {
+  background-color: var(--btn) !important;
+  border: 1px solid rgba(160, 160, 255, 0.16);
+}
+@media (max-width: 600px) {
+  .footer-row-1 {
+    width: calc(100% - 28px) !important;
+    margin: 32px auto 14px auto !important;
+  }
+  .footer-row-1 nav {
+    gap: 12px 18px !important;
+  }
+  .footer-row-1 p {
+    white-space: normal !important;
+    line-height: 1.5;
+    margin-top: 6px !important;
+  }
 }
 
 /* Screen reader only utility */
@@ -490,23 +739,4 @@ footer nav a:hover {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-@media (max-width: 768px) {
-  .nav-logo-desktop {
-    display: none;
-  }
-  .nav-logo-mobile {
-    display: block;
-  }
-  .nav-right {
-    gap: 0.5rem;
-  }
-  .nav-right a {
-    font-size: 0.85rem;
-    padding: 0.2rem 0.4rem;
-  }
-  main.container {
-    padding-top: 75px;
-  }
 }

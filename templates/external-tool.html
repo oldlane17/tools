@@ -1,29 +1,24 @@
-<!-- Header Banner Ad Slot -->
-<div class="ad-slot-wrapper ad-slot-header-responsive">
-  <span class="ad-label">Advertisement</span>
-  <div class="ad-slot ad-leaderboard" data-ad="leaderboard"></div>
-  <div class="ad-slot ad-full-display" data-ad="full-display"></div>
-  <div class="ad-slot ad-mobile-header" data-ad="header-300x100"></div>
-</div>
-
 <nav class="breadcrumb" aria-label="Breadcrumb">
   <a href="/">Home</a>
-  <span class="breadcrumb-separator">›</span>
+  <span class="breadcrumb-separator">/</span>
   <a href="/category/{{tool.category}}/">{{categoryName}}</a>
-  <span class="breadcrumb-separator">›</span>
+  <span class="breadcrumb-separator">/</span>
   <span class="breadcrumb-current">{{tool.name}}</span>
 </nav>
 
 <header>
-  <h1>{{tool.icon}} {{tool.name}}</h1>
-  <p class="lead">{{tool.short}}</p>
+  <div class="tool-title-row">
+    <span class="tool-title-icon" aria-hidden="true">{{{tool.iconSvg}}}</span>
+    <h1 style="margin:0;">{{tool.name}}</h1>
+  </div>
+  <p class="lead" style="margin-top:var(--space-sm);">{{tool.short}}</p>
 </header>
 
 <div class="tool-page-layout">
   <div class="tool-main-column">
     <!-- External Tool Landing Card -->
-    <div class="tool-workspace" style="text-align:center;padding:var(--space-2xl) var(--space-lg);">
-      <div style="font-size:3.5rem;margin-bottom:var(--space-md);">{{tool.icon}}</div>
+    <section class="tool-workspace" style="text-align:center;padding:var(--space-2xl) var(--space-lg);" aria-label="External application summary">
+      <div class="tool-title-icon" style="margin:0 auto var(--space-md);width:3.5rem;height:3.5rem;" aria-hidden="true">{{{tool.iconSvg}}}</div>
       <h2 style="border-bottom:none;margin-top:0;margin-bottom:var(--space-sm);">{{tool.name}}</h2>
       <p style="max-width:640px;margin:0 auto var(--space-lg);color:var(--muted);font-size:1.05rem;">
         {{tool.description}}
@@ -41,20 +36,14 @@
       {{/if}}
 
       <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
-        <a href="{{tool.url}}" class="btn btn-primary" style="font-size:1.1rem;padding:0.85rem 2rem;" target="_blank" rel="noopener">
+        <a href="{{tool.url}}" class="btn btn-primary" style="font-size:1.05rem;padding:0.85rem 2rem;" target="_blank" rel="noopener">
           Launch {{tool.name}} &rarr;
         </a>
       </div>
       <p style="margin-top:var(--space-sm);font-size:0.82rem;color:var(--muted);">
-        Hosted securely on {{tool.externalHost}} · Free to use
+        Hosted on {{tool.externalHost}} · Free to use
       </p>
-    </div>
-
-    <!-- In-Content Rect Ad Slot -->
-    <div class="ad-slot-wrapper">
-      <span class="ad-label">Advertisement</span>
-      <div class="ad-slot" data-ad="large-rect"></div>
-    </div>
+    </section>
 
     <!-- How to Use Section -->
     <section aria-labelledby="how-to-use-heading">
@@ -91,7 +80,7 @@
         {{#each relatedTools}}
         <a href="/tools/{{slug}}/" class="tool-card">
           <div class="tool-card-header">
-            <span class="tool-card-icon" aria-hidden="true">{{icon}}</span>
+            <span class="tool-card-icon" aria-hidden="true">{{{iconSvg}}}</span>
             <h3 class="tool-card-title">{{name}}</h3>
           </div>
           <p class="tool-card-desc">{{short}}</p>
@@ -104,12 +93,4 @@
       </div>
     </section>
   </div>
-
-  <!-- Sticky Sidebar Ad Slot (Desktop >= 1200px) -->
-  <aside class="tool-sidebar-column" aria-label="Sidebar Advertisement">
-    <div class="ad-slot-wrapper" style="margin:0">
-      <span class="ad-label">Advertisement</span>
-      <div class="ad-slot" data-ad="wide-skyscraper"></div>
-    </div>
-  </aside>
 </div>

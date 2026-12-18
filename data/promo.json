@@ -4,7 +4,7 @@
     "title": "Old Lane 17 on YouTube",
     "text": "Watch hands-on coding tutorials, hardware builds, and web dev guides.",
     "url": "https://www.youtube.com/@oldlane17",
-    "icon": "▶️",
+    "icon": "play",
     "placement": ["tool-footer", "home"]
   },
   {
@@ -12,7 +12,7 @@
     "title": "Old Lane 17 Tech Blog",
     "text": "Practical programming articles, architecture notes, and in-depth tutorials.",
     "url": "https://www.oldlane17.com",
-    "icon": "📰",
+    "icon": "book",
     "placement": ["tool-footer", "home", "python-section"]
   },
   {
@@ -20,7 +20,7 @@
     "title": "Programming Tutorials",
     "text": "Learn Python, JavaScript, TypeScript, Bash, Rust, and more from scratch.",
     "url": "https://www.oldlane17.com/tutorials/",
-    "icon": "🎓",
+    "icon": "terminal",
     "placement": ["python-section"]
   }
 ]

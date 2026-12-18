@@ -3,7 +3,7 @@
  * scripts/build.mjs — Static Site Generator for tools.oldlane17.com
  * ================================================================
  * Generates all HTML pages, structure partials, JSON-LD schemas,
- * sitemap.xml, and builds/validates all assets.
+ * sitemap.xml, llms.txt, and copies static assets into dist/.
  */
 
 import fs from 'fs';
@@ -20,9 +20,7 @@ const TMPL = path.join(ROOT, 'templates');
 const DATA = path.join(ROOT, 'data');
 const CONFIG = path.join(ROOT, 'config');
 const CSS_DIR = path.join(ROOT, 'css');
-const SNIPPETS_DIR = path.join(ROOT, 'snippets');
 
-// Load configurations and datasets
 const site = JSON.parse(fs.readFileSync(path.join(CONFIG, 'site.json'), 'utf8'));
 const tools = JSON.parse(fs.readFileSync(path.join(DATA, 'tools.json'), 'utf8'));
 const categories = JSON.parse(fs.readFileSync(path.join(DATA, 'categories.json'), 'utf8'));
@@ -31,7 +29,32 @@ const promos = JSON.parse(fs.readFileSync(path.join(DATA, 'promo.json'), 'utf8')
 const categoryMap = Object.fromEntries(categories.map(c => [c.slug, c]));
 const toolMap = Object.fromEntries(tools.map(t => [t.slug, t]));
 
-// Helper to escape HTML
+// Clean Lucide-style SVG icons (replaces all emojis)
+const ICONS = {
+  dna: '<svg viewBox="0 0 24 24"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m17 6-2.5-2.5"/><path d="m14 8-1-1"/><path d="m7 18 2.5 2.5"/><path d="m3.5 14.5.5.5"/><path d="m20 9 .5.5"/><path d="m6.5 12.5 1 1"/><path d="m16.5 10.5 1 1"/><path d="m10 16 1.5 1.5"/></svg>',
+  box: '<svg viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>',
+  table: '<svg viewBox="0 0 24 24"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>',
+  image: '<svg viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>',
+  type: '<svg viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg>',
+  binary: '<svg viewBox="0 0 24 24"><rect x="14" y="14" width="4" height="6" rx="2"/><rect x="6" y="4" width="4" height="6" rx="2"/><path d="M6 20h4"/><path d="M14 10h4"/><path d="M6 14h2v6"/><path d="M14 4h2v6"/></svg>',
+  clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  key: '<svg viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>',
+  ruler: '<svg viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>',
+  palette: '<svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>',
+  layers: '<svg viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>',
+  gamepad: '<svg viewBox="0 0 24 24"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>',
+  swap: '<svg viewBox="0 0 24 24"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>',
+  lock: '<svg viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  code: '<svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+  play: '<svg viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+  book: '<svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+  terminal: '<svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>'
+};
+
+function getIconSvg(name) {
+  return ICONS[name] || ICONS.code;
+}
+
 function esc(str) {
   if (!str) return '';
   return String(str)
@@ -42,7 +65,6 @@ function esc(str) {
     .replace(/'/g, '&#039;');
 }
 
-// Copy recursive
 function copyDir(src, dest) {
   if (!fs.existsSync(src)) return;
   fs.mkdirSync(dest, { recursive: true });
@@ -57,19 +79,16 @@ function copyDir(src, dest) {
   }
 }
 
-// Write helper
 function write(relPath, content) {
   const fullPath = path.join(DIST, relPath);
   fs.mkdirSync(path.dirname(fullPath), { recursive: true });
   fs.writeFileSync(fullPath, content, 'utf8');
 }
 
-// Read template
 function getTmpl(name) {
   return fs.readFileSync(path.join(TMPL, name), 'utf8');
 }
 
-// Extract logo SVGs matching wwwol17
 function getLogoBannerSvg(cls = 'nav-logo-svg nav-logo-desktop') {
   const p = path.join(PUBLIC, 'assets', 'logos', 'logo_banner.svg');
   if (!fs.existsSync(p)) return '';
@@ -92,13 +111,18 @@ function getLogoSvg(cls = 'nav-logo-svg nav-logo-mobile') {
     .replace(/height="[^"]*"/i, '');
 }
 
-// Generate structure/header.html and structure/footer.html
 function generateStructure() {
   const year = new Date().getFullYear();
   let header = getTmpl('header.html');
   header = header.replaceAll('{{resourcesBase}}', site.resourcesBase);
   header = header.replaceAll('{{logoBannerSvg}}', getLogoBannerSvg());
   header = header.replaceAll('{{logoSvg}}', getLogoSvg());
+
+  const menuLinks = (site.menu || []).map(m =>
+    `    <a href="${esc(m.href)}">${esc(m.label)}</a>`
+  ).join('\n');
+  header = header.replace(/\{\{#each menu\}\}[\s\S]*?\{\{\/each\}\}/, menuLinks);
+
   write('structure/header.html', header);
 
   let footer = getTmpl('footer.html');
@@ -106,10 +130,9 @@ function generateStructure() {
   footer = footer.replaceAll('{{resourcesBase}}', site.resourcesBase);
   write('structure/footer.html', footer);
 
-  console.log('  ✓ Generated /structure/header.html and /structure/footer.html');
+  console.log('  [ok] Generated /structure/header.html and /structure/footer.html');
 }
 
-// Pick deterministic promo card for tool
 function getPromoForSlug(slug) {
   let hash = 0;
   for (let i = 0; i < slug.length; i++) {
@@ -124,7 +147,7 @@ function renderPromoCard(promo) {
   return `
     <div class="promo-card">
       <div class="promo-content">
-        <span class="promo-icon" aria-hidden="true">${promo.icon}</span>
+        <span class="tool-title-icon" aria-hidden="true">${getIconSvg(promo.icon)}</span>
         <div class="promo-info">
           <h3>${esc(promo.title)}</h3>
           <p>${esc(promo.text)}</p>
@@ -137,16 +160,40 @@ function renderPromoCard(promo) {
   `;
 }
 
-// Wrap content in base.html
-function renderPage({ title, description, canonicalUrl, content, jsonLd = null, toolScript = null, bodyAttrs = '' }) {
+function renderPage({
+  title,
+  description,
+  canonicalUrl,
+  content,
+  keywords = '',
+  robots = 'index, follow',
+  jsonLd = null,
+  toolScript = null,
+  bodyAttrs = ''
+}) {
   let base = getTmpl('base.html');
+
+  if (site.gtmId) {
+    base = base.replaceAll('{{gtmId}}', esc(site.gtmId));
+    base = base.replace(/\{\{#if gtmId\}\}([\s\S]*?)\{\{\/if\}\}/g, '$1');
+  } else {
+    base = base.replace(/\{\{#if gtmId\}\}[\s\S]*?\{\{\/if\}\}/g, '');
+  }
+
   base = base.replaceAll('{{title}}', esc(title));
   base = base.replaceAll('{{description}}', esc(description));
+  base = base.replaceAll('{{robots}}', esc(robots));
   base = base.replaceAll('{{canonicalUrl}}', esc(canonicalUrl));
   base = base.replaceAll('{{ogType}}', 'website');
   base = base.replaceAll('{{ogImage}}', `${site.resourcesBase}/branding/favicon.png`);
   base = base.replaceAll('{{resourcesBase}}', site.resourcesBase);
   base = base.replaceAll('{{content}}', content);
+
+  if (keywords) {
+    base = base.replace(/\{\{#if keywords\}\}([\s\S]*?)\{\{\/if\}\}/, `<meta name="keywords" content="${esc(keywords)}">`);
+  } else {
+    base = base.replace(/\{\{#if keywords\}\}[\s\S]*?\{\{\/if\}\}/, '');
+  }
 
   if (bodyAttrs) {
     base = base.replace(/\{\{#if bodyAttrs\}\}([\s\S]*?)\{\{\/if\}\}/, bodyAttrs);
@@ -161,7 +208,10 @@ function renderPage({ title, description, canonicalUrl, content, jsonLd = null, 
   }
 
   if (jsonLd) {
-    base = base.replace(/\{\{#if jsonLd\}\}([\s\S]*?)\{\{\/if\}\}/, `<script type="application/ld+json">\n${JSON.stringify(jsonLd, null, 2)}\n</script>`);
+    base = base.replace(
+      /\{\{#if jsonLd\}\}([\s\S]*?)\{\{\/if\}\}/,
+      `<script type="application/ld+json">\n${JSON.stringify(jsonLd, null, 2)}\n</script>`
+    );
   } else {
     base = base.replace(/\{\{#if jsonLd\}\}[\s\S]*?\{\{\/if\}\}/, '');
   }
@@ -169,25 +219,22 @@ function renderPage({ title, description, canonicalUrl, content, jsonLd = null, 
   return base;
 }
 
-// Generate Home Page
 function generateHome() {
   let homeTmpl = getTmpl('home.html');
 
-  // Categories chips
   const catHtml = categories.map(c => `
-    <a href="/category/${c.slug}/" class="category-chip">${c.icon} ${esc(c.name)}</a>
+    <a href="/category/${c.slug}/" class="category-chip">${esc(c.name)}</a>
   `).join('');
   homeTmpl = homeTmpl.replace(/\{\{#each categories\}\}[\s\S]*?\{\{\/each\}\}/, catHtml);
   homeTmpl = homeTmpl.replace('{{totalToolsCount}}', String(tools.length));
 
-  // Tools grid
   const toolsHtml = tools.map(t => {
     const cat = categoryMap[t.category] || { name: t.category };
     const typeLabel = t.type === 'external' ? 'External App' : 'Instant Tool';
     return `
       <a href="/tools/${t.slug}/" class="tool-card" data-title="${esc(t.name)}" data-keywords="${esc((t.keywords || []).join(' '))}" data-desc="${esc(t.short)}" data-category="${esc(t.category)}">
         <div class="tool-card-header">
-          <span class="tool-card-icon" aria-hidden="true">${t.icon}</span>
+          <span class="tool-card-icon" aria-hidden="true">${getIconSvg(t.icon)}</span>
           <h2 class="tool-card-title">${esc(t.name)}</h2>
         </div>
         <p class="tool-card-desc">${esc(t.short)}</p>
@@ -200,38 +247,56 @@ function generateHome() {
   }).join('');
   homeTmpl = homeTmpl.replace(/\{\{#each tools\}\}[\s\S]*?\{\{\/each\}\}/, toolsHtml);
 
-  // Promo card
   const promo = promos[0];
   homeTmpl = homeTmpl.replace('{{{promoCard}}}', renderPromoCard(promo));
 
-  // JSON-LD
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    'name': site.name,
-    'url': site.url,
-    'description': site.description,
-    'publisher': {
-      '@type': 'Organization',
-      'name': 'Old Lane 17',
-      'url': site.mainSiteUrl,
-      'logo': `${site.resourcesBase}/branding/favicon.png`
-    }
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        'name': site.name,
+        'url': `${site.url}/`,
+        'description': site.description,
+        'publisher': {
+          '@type': 'Organization',
+          'name': 'Old Lane 17',
+          'url': site.mainSiteUrl,
+          'logo': {
+            '@type': 'ImageObject',
+            'url': `${site.resourcesBase}/branding/favicon.png`
+          }
+        }
+      },
+      {
+        '@type': 'ItemList',
+        'name': 'Online Developer Tools & Converters',
+        'numberOfItems': tools.length,
+        'itemListElement': tools.map((t, i) => ({
+          '@type': 'ListItem',
+          'position': i + 1,
+          'name': t.name,
+          'url': `${site.url}/tools/${t.slug}/`
+        }))
+      }
+    ]
   };
+
+  const allKeywords = Array.from(new Set(tools.flatMap(t => t.keywords || []))).slice(0, 18).join(', ');
 
   const html = renderPage({
     title: `${site.name} – Free Online Developer Tools & Converters`,
     description: site.description,
+    keywords: allKeywords,
     canonicalUrl: `${site.url}/`,
     content: homeTmpl,
     jsonLd
   });
 
   write('index.html', html);
-  console.log('  ✓ Generated index.html');
+  console.log('  [ok] Generated index.html');
 }
 
-// Generate Category Pages
 function generateCategories() {
   const catTmpl = getTmpl('category.html');
 
@@ -240,23 +305,21 @@ function generateCategories() {
     let content = catTmpl;
 
     content = content.replaceAll('{{category.name}}', esc(cat.name));
-    content = content.replaceAll('{{category.icon}}', cat.icon);
+    content = content.replaceAll('{{{category.iconSvg}}}', getIconSvg(cat.icon));
     content = content.replaceAll('{{category.short}}', esc(cat.short));
     content = content.replaceAll('{{category.slug}}', cat.slug);
 
-    // All categories navigation
     const allCatHtml = categories.map(c => `
-      <a href="/category/${c.slug}/" class="category-chip ${c.slug === cat.slug ? 'active' : ''}">${c.icon} ${esc(c.name)}</a>
+      <a href="/category/${c.slug}/" class="category-chip ${c.slug === cat.slug ? 'active' : ''}">${esc(c.name)}</a>
     `).join('');
     content = content.replace(/\{\{#each allCategories\}\}[\s\S]*?\{\{\/each\}\}/, allCatHtml);
 
-    // Tools
     const toolsHtml = catTools.map(t => {
       const typeLabel = t.type === 'external' ? 'External App' : 'Instant Tool';
       return `
         <a href="/tools/${t.slug}/" class="tool-card">
           <div class="tool-card-header">
-            <span class="tool-card-icon" aria-hidden="true">${t.icon}</span>
+            <span class="tool-card-icon" aria-hidden="true">${getIconSvg(t.icon)}</span>
             <h2 class="tool-card-title">${esc(t.name)}</h2>
           </div>
           <p class="tool-card-desc">${esc(t.short)}</p>
@@ -269,28 +332,45 @@ function generateCategories() {
     }).join('');
     content = content.replace(/\{\{#each categoryTools\}\}[\s\S]*?\{\{\/each\}\}/, toolsHtml);
 
-    // Promo
     const promo = getPromoForSlug(cat.slug);
     content = content.replace('{{{promoCard}}}', renderPromoCard(promo));
 
     const jsonLd = {
       '@context': 'https://schema.org',
-      '@type': 'CollectionPage',
-      'name': `${cat.name} – ${site.name}`,
-      'description': cat.short,
-      'url': `${site.url}/category/${cat.slug}/`,
-      'breadcrumb': {
-        '@type': 'BreadcrumbList',
-        'itemListElement': [
-          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${site.url}/` },
-          { '@type': 'ListItem', 'position': 2, 'name': cat.name, 'item': `${site.url}/category/${cat.slug}/` }
-        ]
-      }
+      '@graph': [
+        {
+          '@type': 'CollectionPage',
+          'name': `${cat.name} – ${site.name}`,
+          'description': cat.short,
+          'url': `${site.url}/category/${cat.slug}/`
+        },
+        {
+          '@type': 'BreadcrumbList',
+          'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${site.url}/` },
+            { '@type': 'ListItem', 'position': 2, 'name': cat.name, 'item': `${site.url}/category/${cat.slug}/` }
+          ]
+        },
+        {
+          '@type': 'ItemList',
+          'name': cat.name,
+          'numberOfItems': catTools.length,
+          'itemListElement': catTools.map((t, i) => ({
+            '@type': 'ListItem',
+            'position': i + 1,
+            'name': t.name,
+            'url': `${site.url}/tools/${t.slug}/`
+          }))
+        }
+      ]
     };
+
+    const catKeywords = Array.from(new Set(catTools.flatMap(t => t.keywords || []))).join(', ');
 
     const html = renderPage({
       title: `${cat.name} – Free Online Tools | ${site.name}`,
       description: cat.short,
+      keywords: catKeywords,
       canonicalUrl: `${site.url}/category/${cat.slug}/`,
       content,
       jsonLd
@@ -298,10 +378,9 @@ function generateCategories() {
 
     write(`category/${cat.slug}/index.html`, html);
   }
-  console.log(`  ✓ Generated ${categories.length} category pages`);
+  console.log(`  [ok] Generated ${categories.length} category pages`);
 }
 
-// Generate Individual Tool Pages
 function generateTools() {
   const internalTmpl = getTmpl('tool.html');
   const externalTmpl = getTmpl('external-tool.html');
@@ -311,9 +390,8 @@ function generateTools() {
     let content = isExternal ? externalTmpl : internalTmpl;
     const cat = categoryMap[tool.category] || { name: tool.category };
 
-    // Basic replacements
     content = content.replaceAll('{{tool.name}}', esc(tool.name));
-    content = content.replaceAll('{{tool.icon}}', tool.icon);
+    content = content.replaceAll('{{{tool.iconSvg}}}', getIconSvg(tool.icon));
     content = content.replaceAll('{{tool.short}}', esc(tool.short));
     content = content.replaceAll('{{tool.description}}', esc(tool.description));
     content = content.replaceAll('{{tool.category}}', tool.category);
@@ -327,12 +405,10 @@ function generateTools() {
       content = content.replace(/\{\{#each tool\.features\}\}[\s\S]*?\{\{\/each\}\}/, featuresHtml);
       content = content.replace(/\{\{#if tool\.features\}\}([\s\S]*?)\{\{\/if\}\}/, '$1');
     } else {
-      // Widget HTML injection
       const widgetPath = path.join(TMPL, 'widgets', `${tool.slug}.html`);
       const widgetHtml = fs.existsSync(widgetPath) ? fs.readFileSync(widgetPath, 'utf8') : '<p>Tool widget loading...</p>';
       content = content.replace('{{{widgetHtml}}}', widgetHtml);
 
-      // Python section
       if (tool.python && tool.python.enabled) {
         content = content.replaceAll('{{tool.python.difficulty}}', esc(tool.python.difficulty));
         content = content.replaceAll('{{tool.python.intro}}', esc(tool.python.intro));
@@ -342,7 +418,7 @@ function generateTools() {
         content = content.replaceAll('{{{tool.python.exampleOutput}}}', esc(tool.python.exampleOutput));
 
         const snippetFile = path.join(ROOT, tool.python.file);
-        let rawPython = fs.existsSync(snippetFile) ? fs.readFileSync(snippetFile, 'utf8') : '# Python snippet';
+        const rawPython = fs.existsSync(snippetFile) ? fs.readFileSync(snippetFile, 'utf8') : '# Python snippet';
         const highlighted = hljs.highlight(rawPython, { language: 'python' }).value;
         content = content.replace('{{{pythonCodeHighlighted}}}', highlighted);
 
@@ -353,7 +429,6 @@ function generateTools() {
       }
     }
 
-    // How to steps
     const howToHtml = (tool.howTo || []).map(step => `
       <li>
         <strong>${esc(step.title)}:</strong> ${esc(step.text)}
@@ -361,7 +436,6 @@ function generateTools() {
     `).join('');
     content = content.replace(/\{\{#each tool\.howTo\}\}[\s\S]*?\{\{\/each\}\}/, howToHtml);
 
-    // FAQ items
     const faqHtml = (tool.faq || []).map(f => `
       <div class="faq-item">
         <h3 class="faq-question">${esc(f.q)}</h3>
@@ -370,7 +444,6 @@ function generateTools() {
     `).join('');
     content = content.replace(/\{\{#each tool\.faq\}\}[\s\S]*?\{\{\/each\}\}/, faqHtml);
 
-    // Related tools
     const relatedList = (tool.related || []).map(relSlug => toolMap[relSlug]).filter(Boolean).slice(0, 4);
     const relatedHtml = relatedList.map(rel => {
       const relCat = categoryMap[rel.category] || { name: rel.category };
@@ -378,7 +451,7 @@ function generateTools() {
       return `
         <a href="/tools/${rel.slug}/" class="tool-card">
           <div class="tool-card-header">
-            <span class="tool-card-icon" aria-hidden="true">${rel.icon}</span>
+            <span class="tool-card-icon" aria-hidden="true">${getIconSvg(rel.icon)}</span>
             <h3 class="tool-card-title">${esc(rel.name)}</h3>
           </div>
           <p class="tool-card-desc">${esc(rel.short)}</p>
@@ -391,11 +464,9 @@ function generateTools() {
     }).join('');
     content = content.replace(/\{\{#each relatedTools\}\}[\s\S]*?\{\{\/each\}\}/, relatedHtml);
 
-    // Cross-promo
     const promo = getPromoForSlug(tool.slug);
     content = content.replace('{{{promoCard}}}', renderPromoCard(promo));
 
-    // Structured data JSON-LD (WebApplication, BreadcrumbList, FAQPage, HowTo, SoftwareSourceCode)
     const jsonLdGraph = [
       {
         '@type': 'WebApplication',
@@ -403,7 +474,15 @@ function generateTools() {
         'description': tool.description,
         'applicationCategory': 'UtilitiesApplication',
         'operatingSystem': 'Any',
+        'browserRequirements': 'Requires JavaScript',
         'url': `${site.url}/tools/${tool.slug}/`,
+        'datePublished': tool.datePublished || '2026-11-15',
+        'dateModified': tool.dateModified || '2026-11-15',
+        'author': {
+          '@type': 'Organization',
+          'name': 'Old Lane 17',
+          'url': site.mainSiteUrl
+        },
         'offers': {
           '@type': 'Offer',
           'price': '0',
@@ -452,7 +531,8 @@ function generateTools() {
         '@type': 'SoftwareSourceCode',
         'name': `${tool.name} in Python`,
         'programmingLanguage': 'Python',
-        'codeSampleType': 'snippet'
+        'codeSampleType': 'snippet',
+        'codeRepository': site.repoUrl
       });
     }
 
@@ -467,6 +547,7 @@ function generateTools() {
     const html = renderPage({
       title: `${tool.name} – Free Online Tool | ${site.name}`,
       description: tool.description,
+      keywords: (tool.keywords || []).join(', '),
       canonicalUrl: `${site.url}/tools/${tool.slug}/`,
       content,
       jsonLd,
@@ -476,45 +557,35 @@ function generateTools() {
 
     write(`tools/${tool.slug}/index.html`, html);
   }
-  console.log(`  ✓ Generated ${tools.length} tool pages`);
+  console.log(`  [ok] Generated ${tools.length} tool pages`);
 }
 
-// Generate Privacy & Legal Pages
 function generateLegalPages() {
   const legalTmpl = getTmpl('legal.html');
 
-  // Privacy Policy
   const privacyContent = `
-    <p>Last updated: November 15, 2026</p>
+    <p>Last updated: December 18, 2026</p>
     <h2>1. Data Privacy Principles</h2>
     <p>
       At <strong>Old Lane 17 Tools</strong> (<code>tools.oldlane17.com</code>), your privacy is our top priority.
       All client-side converters, encoders, hash generators, and file transformation tools execute entirely within
-      your web browser via JavaScript and the HTML5 Canvas/Web Crypto APIs.
+      your web browser via JavaScript and the HTML5 Canvas / Web Crypto APIs.
     </p>
     <p>
       <strong>Your data never leaves your device:</strong> We do not upload, transmit, store, or log your inputs,
       text strings, uploaded images, documents, or processed outputs on our servers.
     </p>
 
-    <h2>2. Cookies & Local Storage</h2>
+    <h2>2. Cookies, Consent &amp; Analytics</h2>
     <p>
-      We use <code>localStorage</code> solely to remember your theme preferences and your privacy consent decisions.
-      We use <code>sessionStorage</code> to prevent intrusive or duplicate advertisements (such as video sliders) during your browsing session.
+      Cookie preferences and consent are managed consistently across Old Lane 17 via Google Tag Manager and Google Consent Mode v2.
+      You can review or adjust your preferences at any time via the <strong>Cookie Settings</strong> link in the footer.
     </p>
 
-    <h2>3. Advertising Partners (Adcash)</h2>
+    <h2>3. External Links &amp; Open Source</h2>
     <p>
-      To provide these developer tools free of charge to everyone worldwide without subscriptions, we display advertisements provided
-      by our third-party advertising partner, Adcash. Adcash scripts only load after you have granted explicit consent via our cookie banner.
-      Adcash may collect non-identifying telemetry such as IP address and browser type for ad delivery and fraud prevention in accordance
-      with GDPR and applicable privacy regulations.
-    </p>
-
-    <h2>4. External Links</h2>
-    <p>
-      Some tools link to external sister projects within the Old Lane 17 ecosystem (e.g. <code>oldlane17.com</code>, <code>vectorcutter.com</code>).
-      Each external service maintains its own privacy terms.
+      Some tools link to external sister projects within the Old Lane 17 ecosystem (e.g. <code>www.oldlane17.com</code>, <code>vectorcutter.com</code>).
+      The source code for this tools platform is available on <a href="${esc(site.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>.
     </p>
   `;
 
@@ -522,17 +593,17 @@ function generateLegalPages() {
     title: `Privacy Policy – ${site.name}`,
     description: 'Privacy Policy for Old Lane 17 Tools. 100% in-browser processing, zero data logging.',
     canonicalUrl: `${site.url}/privacy/`,
-    content: legalTmpl.replace('{{pageTitle}}', 'Privacy Policy').replace('{{{pageContent}}}', privacyContent)
+    content: legalTmpl.replaceAll('{{pageTitle}}', 'Privacy Policy').replace('{{{pageContent}}}', privacyContent)
   });
   write('privacy/index.html', privacyHtml);
 
-  // Legal Notice / Imprint
   const imprintContent = `
     <h2>Information according to § 5 TMG / Swiss Law</h2>
     <p>
       <strong>Old Lane 17</strong><br>
       Website: <a href="https://www.oldlane17.com">www.oldlane17.com</a><br>
       Tools: <a href="https://tools.oldlane17.com">tools.oldlane17.com</a><br>
+      Source Code: <a href="${esc(site.repoUrl)}" target="_blank" rel="noopener noreferrer">${esc(site.repoUrl)}</a><br>
       Email: <a href="mailto:contact@oldlane17.com">contact@oldlane17.com</a>
     </p>
 
@@ -548,23 +619,22 @@ function generateLegalPages() {
     title: `Legal Notice & Imprint – ${site.name}`,
     description: 'Legal Notice and Imprint for Old Lane 17 Tools.',
     canonicalUrl: `${site.url}/legal-notice/`,
-    content: legalTmpl.replace('{{pageTitle}}', 'Legal Notice & Imprint').replace('{{{pageContent}}}', imprintContent)
+    content: legalTmpl.replaceAll('{{pageTitle}}', 'Legal Notice & Imprint').replace('{{{pageContent}}}', imprintContent)
   });
   write('legal-notice/index.html', imprintHtml);
 
-  // 404 Page
   const notFoundHtml = renderPage({
     title: `Page Not Found (404) – ${site.name}`,
     description: 'The requested tool or page was not found.',
+    robots: 'noindex, follow',
     canonicalUrl: `${site.url}/404.html`,
     content: getTmpl('404.html')
   });
   write('404.html', notFoundHtml);
 
-  console.log('  ✓ Generated /privacy/, /legal-notice/, and /404.html');
+  console.log('  [ok] Generated /privacy/, /legal-notice/, and /404.html');
 }
 
-// Generate Sitemap.xml & robots.txt
 function generateSitemap() {
   const today = new Date().toISOString().split('T')[0];
   const urls = [
@@ -582,10 +652,9 @@ function generateSitemap() {
   xml += `</urlset>\n`;
 
   write('sitemap.xml', xml);
-  console.log(`  ✓ Generated sitemap.xml with ${urls.length} URLs`);
+  console.log(`  [ok] Generated sitemap.xml with ${urls.length} URLs`);
 }
 
-// Generate llms.txt for AI agents and search indexing
 function generateLlmsTxt() {
   let doc = `# Old Lane 17 Tools (tools.oldlane17.com)\n\n`;
   doc += `> Free, fast, privacy-friendly online developer tools. 100% in-browser processing.\n\n`;
@@ -598,28 +667,22 @@ function generateLlmsTxt() {
     doc += `- [${c.name}](${site.url}/category/${c.slug}/): ${c.short}\n`;
   }
   write('llms.txt', doc);
-  console.log('  ✓ Generated llms.txt');
+  console.log('  [ok] Generated llms.txt');
 }
 
-// Main Build
 async function build() {
-  console.log('\n🚀 Building tools.oldlane17.com...\n');
+  console.log('\nBuilding tools.oldlane17.com...\n');
 
   if (fs.existsSync(DIST)) {
     fs.rmSync(DIST, { recursive: true });
   }
   fs.mkdirSync(DIST, { recursive: true });
 
-  // 1. Copy public assets
   copyDir(PUBLIC, DIST);
-  // 2. Copy css/ to dist/css/
   copyDir(CSS_DIR, path.join(DIST, 'css'));
-  console.log('  ✓ Assets copied (public/ -> dist/, css/ -> dist/css/)');
+  console.log('  [ok] Assets copied (public/ -> dist/, css/ -> dist/css/)');
 
-  // 3. Generate structure
   generateStructure();
-
-  // 4. Generate pages
   generateHome();
   generateCategories();
   generateTools();
@@ -627,7 +690,7 @@ async function build() {
   generateSitemap();
   generateLlmsTxt();
 
-  console.log('\n✨ Build complete successfully!\n');
+  console.log('\nBuild complete successfully!\n');
 }
 
 build().catch(err => {

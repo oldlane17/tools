@@ -7,7 +7,7 @@
     "description": "Free online text to DNA converter. Encode text as nucleotides using 2-bit binary mapping and decode it again. 100% in-browser processing.",
     "category": "encoding-hashing",
     "keywords": ["text to dna", "dna encoder", "binary to nucleotides", "dna decoder", "bioinformatics text", "synthetic biology encoder"],
-    "icon": "🧬",
+    "icon": "dna",
     "howTo": [
       { "title": "Enter your text", "text": "Type or paste standard text into the Input Text field, or click 'Try an example' to load sample data." },
       { "title": "Encode or Decode", "text": "Click 'Convert to DNA' to encode text into nucleotides (A, C, G, T), or paste a nucleotide sequence and click 'Convert to Text'." },
@@ -53,7 +53,7 @@
     "description": "Fast online Base64 encoder and decoder. Convert text and files to Base64 format and reverse Base64 strings to UTF-8. Client-side and secure.",
     "category": "encoding-hashing",
     "keywords": ["base64 encode", "base64 decode", "base64 converter", "base64 to text", "file to base64", "base64 tool"],
-    "icon": "📦",
+    "icon": "box",
     "howTo": [
       { "title": "Choose Mode", "text": "Select 'Text Mode' to encode or decode text strings, or 'File Mode' to convert local files directly into Base64 data URLs." },
       { "title": "Input Data", "text": "Enter your raw string or drag-and-drop any image, document, or audio file into the dropzone." },
@@ -99,7 +99,7 @@
     "description": "Convert structured data between JSON, CSV, YAML, and XML online. Instant syntax validation, formatting, and downloads. Runs locally in browser.",
     "category": "converters",
     "keywords": ["json to csv", "csv to json", "json to yaml", "yaml to json", "xml to json", "data format converter"],
-    "icon": "📊",
+    "icon": "table",
     "howTo": [
       { "title": "Paste Source Data", "text": "Paste your JSON, CSV, YAML, or XML data into the input box or click 'Try an example' to load sample records." },
       { "title": "Select Target Format", "text": "Pick your target output format: JSON, CSV, YAML, or XML from the format selector." },
@@ -145,7 +145,7 @@
     "description": "Free client-side image converter. Convert PNG, JPG, WebP, and SVG images, adjust quality, resize, and compress instantly without server uploads.",
     "category": "converters",
     "keywords": ["image converter", "png to webp", "jpg to png", "webp converter", "image compressor", "canvas image conversion"],
-    "icon": "🖼️",
+    "icon": "image",
     "howTo": [
       { "title": "Drop Your Image", "text": "Drag and drop any PNG, JPEG, WebP, or SVG file from your device into the upload area." },
       { "title": "Configure Output", "text": "Choose your desired target format (PNG, JPEG, WebP) and adjust the compression quality slider." },
@@ -187,7 +187,7 @@
     "description": "Online text case converter and word counter. Switch between UPPERCASE, lowercase, camelCase, snake_case, PascalCase, kebab-case and inspect stats.",
     "category": "text-utilities",
     "keywords": ["case converter", "camelcase to snake case", "title case generator", "word counter", "character counter", "text formatter"],
-    "icon": "🔤",
+    "icon": "type",
     "howTo": [
       { "title": "Enter Your Text", "text": "Type or paste your text into the text area." },
       { "title": "Choose Transformation", "text": "Click any case button: camelCase, snake_case, kebab-case, Title Case, UPPERCASE, lowercase, or PascalCase." },
@@ -229,7 +229,7 @@
     "description": "Convert binary, hexadecimal, decimal, octal and ASCII text in real time. Full bitwise breakdown, byte padding, and zero-latency calculations.",
     "category": "converters",
     "keywords": ["binary to hex", "hex to decimal", "binary to text", "hex to text", "decimal to binary", "base converter"],
-    "icon": "0️⃣",
+    "icon": "binary",
     "howTo": [
       { "title": "Choose Input Type", "text": "Select your input format: Plain Text, Binary (0101...), Hexadecimal (0x...), Decimal, or Octal." },
       { "title": "Type or Paste Value", "text": "Enter your numbers or string into the input box." },
@@ -271,7 +271,7 @@
     "description": "Online URL encoder/decoder and Unix epoch timestamp converter. Parse query strings, format ISO 8601 timestamps, and calculate time differences.",
     "category": "text-utilities",
     "keywords": ["url encode", "url decode", "unix timestamp converter", "epoch to date", "epoch converter", "query string decoder"],
-    "icon": "⏱️",
+    "icon": "clock",
     "howTo": [
       { "title": "Select Tab", "text": "Switch between 'URL Encoder/Decoder' and 'Unix Timestamp Converter' depending on your task." },
       { "title": "Enter URL or Timestamp", "text": "Paste your URI string to encode/decode, or enter seconds/milliseconds to see the formatted date." },
@@ -313,7 +313,7 @@
     "description": "Fast cryptographic hash generator. Compute SHA-256, SHA-512, SHA-1, and HMAC hashes client-side using the native Web Crypto API.",
     "category": "encoding-hashing",
     "keywords": ["sha256 generator", "hash generator", "md5 generator", "sha512 online", "hmac generator", "web crypto hash"],
-    "icon": "🔑",
+    "icon": "key",
     "howTo": [
       { "title": "Enter Plain Text", "text": "Type or paste the string or message you wish to hash." },
       { "title": "Choose Algorithm & Secret Key", "text": "Select SHA-256, SHA-512, SHA-384, or SHA-1. Optionally supply a secret key for HMAC authentication." },
@@ -355,7 +355,7 @@
     "description": "Free universal unit converter. Convert meters, feet, kilograms, pounds, Celsius, Fahrenheit, MB, GB, and speed accurately in your browser.",
     "category": "converters",
     "keywords": ["unit converter", "length converter", "temperature converter", "celsius to fahrenheit", "bytes to gigabytes", "metric to imperial"],
-    "icon": "📏",
+    "icon": "ruler",
     "howTo": [
       { "title": "Pick Measurement Type", "text": "Select the measurement category: Length, Mass/Weight, Temperature, Digital Storage, Speed, or Area." },
       { "title": "Choose From & To Units", "text": "Select your source unit (e.g. Kilometers) and target unit (e.g. Miles)." },
@@ -397,7 +397,7 @@
     "description": "Convert colors between HEX, RGB, HSL, and CMYK. Includes color picker, CSS code generation, and WCAG accessibility contrast ratio preview.",
     "category": "converters",
     "keywords": ["hex to rgb", "rgb to hex", "color converter", "hsl converter", "cmyk to rgb", "wcag contrast checker"],
-    "icon": "🎨",
+    "icon": "palette",
     "howTo": [
       { "title": "Pick or Paste a Color", "text": "Use the visual color picker or paste any HEX (`#a0a0ff`), RGB (`rgb(160, 160, 255)`), or HSL code." },
       { "title": "View Synchronized Formats", "text": "HEX, RGB, HSL, HSV, and CMYK values update synchronously with instant CSS copy snippets." },
@@ -439,7 +439,7 @@
     "description": "VectorCutter is a free web app to generate custom laser cut boxes, kerf-compensated finger joints, and SVG patterns for laser cutters and CNC mills.",
     "category": "design-craft",
     "keywords": ["laser cutter box generator", "vector cutter", "finger joint generator", "kerf compensation", "cnc box maker", "svg laser templates"],
-    "icon": "📐",
+    "icon": "layers",
     "url": "https://vectorcutter.com",
     "openInNewTab": true,
     "externalHost": "vectorcutter.com",
@@ -481,7 +481,7 @@
     "description": "Play free online arcade games, brain teasers, and mini-challenges on BoredLoot Arcade. Fast-loading, mobile-friendly browser games with no downloads.",
     "category": "design-craft",
     "keywords": ["arcade games", "free browser games", "html5 games", "retro mini games", "boredloot arcade"],
-    "icon": "🕹️",
+    "icon": "gamepad",
     "url": "https://arcade.oldlane17.com",
     "openInNewTab": true,
     "externalHost": "arcade.oldlane17.com",
