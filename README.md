@@ -79,7 +79,7 @@ npm test
 This ensures that broken or outdated code is never published.
 
 ---
-
+<!-- 
 ## 💰 Monetization & Adcash Configuration
 
 Ad placements are strictly engineered to preserve tool UX and eliminate Cumulative Layout Shift (CLS):
@@ -118,7 +118,7 @@ export const ADS = {
     videoSlider:       { zoneId: "12449470", enabled: true }
   }
 };
-```
+``` -->
 
 ---
 
