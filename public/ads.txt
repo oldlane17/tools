@@ -1,4 +1,1 @@
-# ads.txt for tools.oldlane17.com
-# Paste your Adcash publisher account line here from the Adcash dashboard:
-# adcash.com, [YOUR_PUBLISHER_ID], DIRECT
 google.com, pub-8480323465025782, DIRECT, f08c47fec0942fa0
